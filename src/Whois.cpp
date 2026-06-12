@@ -37,7 +37,6 @@ void    handle_whois_request(Server &server, Client &client, Message &msg)
                 channels_list += it->second.getName() + " ";
     }
 
-    std::cout << "channels_list = " << channels_list << "\n";
 	if (!channels_list.empty())
     {
         if (channels_list.at(channels_list.size() - 1) == ' ')
