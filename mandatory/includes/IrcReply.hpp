@@ -1,8 +1,8 @@
-#ifndef IRCREPLY_HPP
-#define IRCREPLY_HPP
+#ifndef                                                         IRCREPLY_HPP
+#define                                                         IRCREPLY_HPP
 
-#define IRC_SERVER_PREFIX std::string("IRCServer")
-#define IRC_LINE_END "\r\n"
+#define                                                         IRC_SERVER_PREFIX std::string("IRCServer")
+#define                                                         IRC_LINE_END "\r\n"
 
 // Le format IRC correct => :prefix CODE target :message
 

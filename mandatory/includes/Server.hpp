@@ -1,10 +1,10 @@
-#ifndef SERVER_HPP
-#define SERVER_HPP
+#ifndef                                     SERVER_HPP
+#define                                     SERVER_HPP
 
-#include "../includes/Utils.hpp"
-#include "../includes/Client.hpp"
-#include "../includes/Channel.hpp"
-#include "../includes/IrcReply.hpp"
+#include                                    "../includes/Utils.hpp"
+#include                                    "../includes/Client.hpp"
+#include                                    "../includes/Channel.hpp"
+#include                                    "../includes/IrcReply.hpp"
 
 
 class Server
@@ -21,9 +21,9 @@ class Server
 
     public:
     //3
-        Server();
-        Server(int port,std::string password);
-        ~Server();
+        Server                              ();
+        Server                              (int port,std::string password);
+        ~Server                             ();
     //4
         static void                         handle_signal(int signo);
         static bool                         signal_flag;

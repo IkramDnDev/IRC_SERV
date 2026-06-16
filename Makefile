@@ -1,23 +1,53 @@
-NAME = ircserv
-
 CPP = c++
+
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS =	./src/main.cpp ./src/Utils_1.cpp ./src/Server.cpp ./src/Client.cpp ./src/Authentication.cpp \
-		./src/Join.cpp ./src/Invite.cpp  ./src/Topic.cpp ./src/Privmsg.cpp \
-		./src/Mode.cpp ./src/Kick.cpp ./src/parse_message.cpp ./src/Whois.cpp ./src/Channel.cpp
+# --- MANDATORY (SERVEUR) ---
+NAME = ircserv
+
+SRCS =  ./mandatory/src/main.cpp \
+        ./mandatory/src/Utils.cpp \
+        ./mandatory/src/Server.cpp \
+        ./mandatory/src/Client.cpp \
+        ./mandatory/src/Authentication.cpp \
+        ./mandatory/src/Join.cpp \
+        ./mandatory/src/Invite.cpp \
+        ./mandatory/src/Topic.cpp \
+        ./mandatory/src/Privmsg.cpp \
+        ./mandatory/src/Mode.cpp \
+        ./mandatory/src/Kick.cpp \
+        ./mandatory/src/parse_message.cpp \
+        ./mandatory/src/Whois.cpp \
+        ./mandatory/src/Channel.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
-HEADERS = ./includes/Utils.hpp ./includes/Server.hpp ./includes/Client.hpp  ./includes/Message.hpp \
-		  ./includes/IrcReply.hpp ./includes/Channel.hpp
+HEADERS = ./mandatory/includes/Utils.hpp \
+          ./mandatory/includes/Server.hpp \
+          ./mandatory/includes/Client.hpp \
+          ./mandatory/includes/Message.hpp \
+          ./mandatory/includes/IrcReply.hpp \
+          ./mandatory/includes/Channel.hpp
 
-# Colors (IMPORTANT: printf-safe)
+# --- BONUS (BOT) ---
+# NAME_BOT = ircbot
+
+# SRCS_BOT = ./bonus/src/bot_main.cpp \
+#            ./bonus/src/Bot.cpp ./bonus/src/Utlis.cpp
+
+# OBJS_BOT = $(SRCS_BOT:.cpp=.o)
+
+# HEADERS_BOT = ./bonus/includes/Bot.hpp ./bonus/includes/Utlis.hpp
+
+# Colors
 GREEN  = \033[92;5;118m
 YELLOW = \033[93;5;226m
 GRAY   = \033[33;2;37m
 RESET  = \033[0m
 
+# --------------------------------------------------------------------
+
+# --- COMPILATION MANDATORY ---
 all: $(NAME)
 
 $(NAME): $(OBJS)
@@ -27,6 +57,25 @@ $(NAME): $(OBJS)
 
 %.o: %.cpp $(HEADERS)
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
+# Regle generique pour le dossier mandatory
+# ./mandatory/src/%.o: ./mandatory/src/%.cpp $(HEADERS)
+# 	@$(CPP) $(CPPFLAGS) -c $< -o $@
+
+
+# --- LA REGLE BONUS ---
+# bonus: $(NAME) $(NAME_BOT)
+# bonus:  $(NAME_BOT)
+
+# $(NAME_BOT): $(OBJS_BOT)
+# 	@printf "$(GRAY) - Compiling ircbot...\n$(RESET)"
+# 	@$(CPP) $(CPPFLAGS) $(OBJS_BOT) -o $(NAME_BOT)
+# 	@printf "$(GREEN) - Executable ircbot ready.\n$(RESET)"
+
+# # Regle generique mise a jour pour le dossier bonus/src/
+# ./bonus/src/%.o: ./bonus/src/%.cpp $(HEADERS_BOT)
+# 	@$(CPP) $(CPPFLAGS) -c $< -o $@
+
+# --------------------------------------------------------------------
 
 clean:
 	@rm -f $(OBJS)

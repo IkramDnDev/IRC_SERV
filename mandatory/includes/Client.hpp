@@ -1,8 +1,8 @@
-#ifndef CLIENT_HPP
-#define CLIENT_HPP
+#ifndef                     CLIENT_HPP
+#define                     CLIENT_HPP
 
-#include "../includes/Utils.hpp"
-#include "../includes/IrcReply.hpp"
+#include                    "../includes/Utils.hpp"
+#include                    "../includes/IrcReply.hpp"
 
 class Client
 {
@@ -26,9 +26,9 @@ class Client
         bool                _hasGivenUsername;
         bool                _isAuthenticated;
     //3
-        Client();
-        Client(int fd, const std::string &ip);
-        ~Client();
+        Client              ();
+        Client              (int fd, const std::string &ip);
+        ~Client             ();
 
 
     //4
