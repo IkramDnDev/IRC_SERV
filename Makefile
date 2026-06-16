@@ -1,6 +1,6 @@
 CPP = c++
-
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
+# d'inclure directement les headers
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./mandatory/includes -I./bonus/includes
 
 # --- MANDATORY (SERVEUR) ---
 NAME = ircserv
@@ -30,61 +30,58 @@ HEADERS = ./mandatory/includes/Utils.hpp \
           ./mandatory/includes/Channel.hpp
 
 # --- BONUS (BOT) ---
-# NAME_BOT = ircbot
+NAME_BOT = ircbot
 
-# SRCS_BOT = ./bonus/src/bot_main.cpp \
-#            ./bonus/src/Bot.cpp ./bonus/src/Utlis.cpp
+SRCS_BOT = ./bonus/src/bot_main.cpp \
+           ./bonus/src/Bot.cpp ./bonus/src/Utlis.cpp
 
-# OBJS_BOT = $(SRCS_BOT:.cpp=.o)
+OBJS_BOT = $(SRCS_BOT:.cpp=.o)
 
-# HEADERS_BOT = ./bonus/includes/Bot.hpp ./bonus/includes/Utlis.hpp
+HEADERS_BOT = ./bonus/includes/Bot.hpp ./bonus/includes/Utlis.hpp
 
-# Colors
+# Colors 
 GREEN  = \033[92;5;118m
 YELLOW = \033[93;5;226m
 GRAY   = \033[33;2;37m
 RESET  = \033[0m
 
 # --------------------------------------------------------------------
-
-# --- COMPILATION MANDATORY ---
 all: $(NAME)
 
+# --- COMPILATION MANDATORY ---
 $(NAME): $(OBJS)
 	@printf "$(GRAY) - Compiling ircserv...\n$(RESET)"
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
-	@printf "$(GREEN) - Executable ready.\n$(RESET)"
+	@printf "$(GREEN) - Executable ircserv ready.\n$(RESET)"
 
-%.o: %.cpp $(HEADERS)
-	@$(CPP) $(CPPFLAGS) -c $< -o $@
 # Regle generique pour le dossier mandatory
-# ./mandatory/src/%.o: ./mandatory/src/%.cpp $(HEADERS)
-# 	@$(CPP) $(CPPFLAGS) -c $< -o $@
-
+./mandatory/src/%.o: ./mandatory/src/%.cpp $(HEADERS)
+	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
 # --- LA REGLE BONUS ---
 # bonus: $(NAME) $(NAME_BOT)
-# bonus:  $(NAME_BOT)
+bonus:  $(NAME_BOT)
 
-# $(NAME_BOT): $(OBJS_BOT)
-# 	@printf "$(GRAY) - Compiling ircbot...\n$(RESET)"
-# 	@$(CPP) $(CPPFLAGS) $(OBJS_BOT) -o $(NAME_BOT)
-# 	@printf "$(GREEN) - Executable ircbot ready.\n$(RESET)"
+$(NAME_BOT): $(OBJS_BOT)
+	@printf "$(GRAY) - Compiling ircbot...\n$(RESET)"
+	@$(CPP) $(CPPFLAGS) $(OBJS_BOT) -o $(NAME_BOT)
+	@printf "$(GREEN) - Executable ircbot ready.\n$(RESET)"
 
-# # Regle generique mise a jour pour le dossier bonus/src/
-# ./bonus/src/%.o: ./bonus/src/%.cpp $(HEADERS_BOT)
-# 	@$(CPP) $(CPPFLAGS) -c $< -o $@
+# Regle generique mise a jour pour le dossier bonus/src/
+./bonus/src/%.o: ./bonus/src/%.cpp $(HEADERS_BOT)
+	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
 # --------------------------------------------------------------------
-
 clean:
-	@rm -f $(OBJS)
+	@rm -f $(OBJS) $(OBJS_BOT)
 	@printf "$(YELLOW) - Objects removed.\n$(RESET)"
 
 fclean: clean
-	@rm -f $(NAME)
-	@printf "$(YELLOW) - Executable removed.\n$(RESET)"
+	@rm -f $(NAME) $(NAME_BOT)
+	@printf "$(YELLOW) - Executables removed.\n$(RESET)"
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
+
+#kin mochkil f compilation f bonus ok
