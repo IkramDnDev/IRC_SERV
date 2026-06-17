@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by [mez-zahi], [idahhan], [sellyani].*
+  *This project has been created as part of the 42 curriculum by [mez-zahi], [idahhan], [sellyani].*
 
 ---
 
@@ -397,12 +397,12 @@ AI was **not** used to write the core implementation of the project. All design 
 <div >
 
 ```
-                                    ███████╗████████╗     ██╗██████╗  ██████╗
-                                    ██╔════╝╚══██╔══╝     ██║██╔══██╗██╔════╝
-                                    █████╗     ██║        ██║██████╔╝██║
-                                    ██╔══╝     ██║        ██║██╔══██╗██║
-                                    ██║        ██║        ██║██║  ██║╚██████╗
-                                    ╚═╝        ╚═╝        ╚═╝╚═╝  ╚═╝ ╚═════╝
+                                ███████╗████████╗     ██╗██████╗  ██████╗
+                                ██╔════╝╚══██╔══╝     ██║██╔══██╗██╔════╝
+                                █████╗     ██║        ██║██████╔╝██║
+                                ██╔══╝     ██║        ██║██╔══██╗██║
+                                ██║        ██║        ██║██║  ██║╚██████╗
+                                ╚═╝        ╚═╝        ╚═╝╚═╝  ╚═╝ ╚═════╝
 ```
 
 ### 🏁 Project completed as part of the 42 curriculum
