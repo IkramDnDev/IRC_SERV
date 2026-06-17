@@ -177,12 +177,12 @@ Available `make` targets:
 
 | Argument | Description | Example |
 |----------|-------------|---------|
-| `<port>` | TCP port to listen on (1024–65535) | `6666` |
+| `<port>` | TCP port to listen on (1024–65535) | `6667` |
 | `<password>` | Connection password for clients | `secret` |
 
 **Example:**
 ```bash
-./ircserv 6666 secret
+./ircserv 6667 secret
 ```
 
 The server will display the custom startup banner and begin waiting for connections.
@@ -193,7 +193,7 @@ The server will display the custom startup banner and begin waiting for connecti
 2. Go to **File → Server List**
 3. Add a new server:
    - **Server:** `localhost`
-   - **Port:** `6666`
+   - **Port:** `6667`
    - **Password:** `secret`
    - **Nickname:** anything you want
 4. Click **Connect**
@@ -201,7 +201,7 @@ The server will display the custom startup banner and begin waiting for connecti
 ### Connecting with nc (for testing)
 
 ```bash
-nc localhost 6666
+nc localhost 6667
 ```
 
 Then type IRC commands manually:
@@ -240,13 +240,13 @@ USER myuser 0 * :My Real Name
 
 ```
 # Terminal 1 — connect as Alice
-nc localhost 6666
+nc localhost 6667
 PASS secret
 NICK Alice
 USER alice 0 * :Alice Smith
 
 # Terminal 2 — connect as Bob
-nc localhost 6666
+nc localhost 6667
 PASS secret
 NICK Bob
 USER bob 0 * :Bob Jones
@@ -312,7 +312,7 @@ An **IRC Bot** was implemented as a separate program that connects to the `ft_ir
 
 **Example:**
 ```bash
-./ircbot 127.0.0.1 6666 secret
+./ircbot 127.0.0.1 6667 secret
 ```
 
 Once running, the bot joins the server and can be interacted with directly from any IRC client connected to the same server.
