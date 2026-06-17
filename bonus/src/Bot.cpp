@@ -108,7 +108,7 @@ void Bot::execLoop()
 
         if (!_isAuthDone)
             verifyAuthStatus(serverStream);
-        else
+        if(_isAuthDone)//on pas faire else pour si 001 et PRIVMSG arrivent ensemble, on rate le PRIVMSG
             handleCommand(serverStream);
     }
 }
@@ -131,50 +131,6 @@ std::string Bot::parseInput(std::string srcMsg)
     if (textMarker != std::string::npos)
         return srcMsg.substr(textMarker + 2);
     return srcMsg;
-}
-
-void Bot::handleCommand(std::string fullMsg)
-{
-    if (fullMsg.find("PRIVMSG") == std::string::npos)
-        return;
-
-    std::string senderPseudo = "";
-    if (fullMsg[0] == ':')
-    {
-        size_t bangSign = fullMsg.find("!");
-        if (bangSign != std::string::npos)
-            senderPseudo = fullMsg.substr(1, bangSign - 1);
-    }
-
-    // Commandes renommées : !INFO, !STATUS, !WISDOM
-    std::string macroTrigger = parseInput(fullMsg);
-    macroTrigger = removeSpaces(macroTrigger);
-
-    if (senderPseudo.empty()) return;
-
-    if (macroTrigger == "!INFO")
-    {
-        std::string res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
-        send(_socketId, res.c_str(), res.size(), 0);
-    }
-    else if (macroTrigger == "!STATUS")
-    {
-        std::time_t currentTime = std::time(0); 
-        std::tm *parts = std::localtime(&currentTime);
-        
-        std::stringstream formattingStream;
-        formattingStream << "PRIVMSG " << senderPseudo << " :[Server Time] " 
-                         << parts->tm_hour << "h " << parts->tm_min << "m " << parts->tm_sec << "s\r\n";
-        
-        std::string res = formattingStream.str();
-        send(_socketId, res.c_str(), res.size(), 0);
-    }
-    else if (macroTrigger == "!WISDOM")
-    {
-        int randomizedPick = std::rand() % 15;
-        std::string res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
-        send(_socketId, res.c_str(), res.size(), 0);
-    }
 }
 
 void Bot::printBanner(void)
@@ -203,3 +159,92 @@ void Bot::printBanner(void)
     std::cout << BLUE  << "  ════════════════════════════════════════════════\n";
     std::cout << RESET;
 }
+void Bot::handleCommand(std::string fullMsg)
+{
+    if (fullMsg.find("PRIVMSG") == std::string::npos)
+        return;
+
+    // FIX : prendre entre ':' et le premier espace
+    std::string senderPseudo = "";
+    if (fullMsg[0] == ':')
+    {
+        size_t spacePos = fullMsg.find(' ');
+        if (spacePos != std::string::npos)
+            senderPseudo = fullMsg.substr(1, spacePos - 1); // "mohcine"
+    }
+
+    std::string macroTrigger = parseInput(fullMsg);
+    macroTrigger = removeSpaces(macroTrigger);
+    
+    std::cout << "sender: [" << senderPseudo << "] command: [" << macroTrigger << "]" << std::endl;
+
+    if (senderPseudo.empty()) return;
+
+    if (macroTrigger == "!INFO")
+    {
+        std::string res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
+        send(_socketId, res.c_str(), res.size(), 0);
+    }
+    else if (macroTrigger == "!STATUS")
+    {
+        std::time_t currentTime = std::time(0); 
+        std::tm *parts = std::localtime(&currentTime);
+        
+        std::stringstream formattingStream;
+        formattingStream << "PRIVMSG " << senderPseudo << " :[Server Time] " 
+                         << parts->tm_hour << "h " << parts->tm_min << "m " << parts->tm_sec << "s\r\n";
+        
+        std::string res = formattingStream.str();
+        send(_socketId, res.c_str(), res.size(), 0);
+    }
+    else if (macroTrigger == "!WISDOM")
+    {
+        int randomizedPick = std::rand() % 15;
+        std::string res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
+        send(_socketId, res.c_str(), res.size(), 0);
+    }
+}
+
+// void Bot::handleCommand(std::string fullMsg)
+// {
+//     if (fullMsg.find("PRIVMSG") == std::string::npos)
+//         return;
+
+//     std::string senderPseudo = "";
+//     if (fullMsg[0] == ':')
+//     {
+//         size_t bangSign = fullMsg.find("!");
+//         if (bangSign != std::string::npos)
+//             senderPseudo = fullMsg.substr(1, bangSign - 1);
+//     }
+
+//     // Commandes renommees : !INFO, !STATUS, !WISDOM
+//     std::string macroTrigger = parseInput(fullMsg);
+//     macroTrigger = removeSpaces(macroTrigger);
+
+//     if (senderPseudo.empty()) return;
+
+//     if (macroTrigger == "!INFO")
+//     {
+//         std::string res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+//     else if (macroTrigger == "!STATUS")
+//     {
+//         std::time_t currentTime = std::time(0); 
+//         std::tm *parts = std::localtime(&currentTime);
+        
+//         std::stringstream formattingStream;
+//         formattingStream << "PRIVMSG " << senderPseudo << " :[Server Time] " 
+//                          << parts->tm_hour << "h " << parts->tm_min << "m " << parts->tm_sec << "s\r\n";
+        
+//         std::string res = formattingStream.str();
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+//     else if (macroTrigger == "!WISDOM")
+//     {
+//         int randomizedPick = std::rand() % 15;
+//         std::string res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+// }
