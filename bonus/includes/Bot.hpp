@@ -1,7 +1,7 @@
-#ifndef BOT_HPP
-#define BOT_HPP
+#ifndef                             BOT_HPP
+#define                             BOT_HPP
 
-#include "../includes/Utils.hpp"
+#include                            "../includes/Utils.hpp"
 
 class Bot
 {
