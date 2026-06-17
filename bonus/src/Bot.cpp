@@ -1,6 +1,5 @@
 #include "../includes/Bot.hpp"
 
-// Proverbes totalement modifiés pour être 100% uniques
 const std::string Bot::wisdomQuotes[15] = {
     "Talk is cheap. Show me the code. - Linus Torvalds",
     "Programs must be written for people to read. - Abelson & Sussman",
@@ -31,7 +30,7 @@ Bot::~Bot()
         close(_socketId);
 }
 
-void Bot::establishLink()
+void Bot::connectToServer()
 {
     printBanner();
 
@@ -67,23 +66,23 @@ void Bot::establishLink()
 
 void Bot::sendHandshake()
 {
-    std::string outBound = "PASS " + _serverPass + "\r\n";
-    send(_socketId, outBound.c_str(), outBound.size(), 0);
+    std::string message = "PASS " + _serverPass + "\r\n";
+    if (send(_socketId, message.c_str(), message.size(), 0) < 0)
+        throw std::runtime_error("Fatal: Failed to send PASS command.");
 
-    outBound = "NICK Bot\r\n"; 
-    send(_socketId, outBound.c_str(), outBound.size(), 0);
+    message = "NICK Bot\r\n"; 
+    if (send(_socketId, message.c_str(), message.size(), 0) < 0)
+        throw std::runtime_error("Fatal: Failed to send NICK command.");
 
-    outBound = "USER Bot 0 * :Bot\r\n";
-    send(_socketId, outBound.c_str(), outBound.size(), 0);
+    message = "USER Bot 0 * :Bot\r\n";
+    if (send(_socketId, message.c_str(), message.size(), 0) < 0)
+        throw std::runtime_error("Fatal: Failed to send USER command.");
 }
 
 void Bot::verifyAuthStatus(const std::string &srvMsg)
 {
     if (srvMsg.find("464") != std::string::npos)
-    {
-        std::cerr << "Access Denied: Wrong IRC Password." << std::endl;
-        exit(1);
-    }
+        throw std::runtime_error("Access Denied: Wrong IRC Password.");
     else if (srvMsg.find("001") != std::string::npos)
     {
        std::cout << ">> Authentication acknowledged by IRC server!" << std::endl;
@@ -101,7 +100,7 @@ void Bot::execLoop()
         int readBytes = recv(_socketId, inputBuffer, sizeof(inputBuffer) - 1, 0);
         if (readBytes <= 0)
         {
-            std::cerr << ">> Communication link broken by host." << std::endl;
+            std::cerr << ">> Communication closed by host." << std::endl;
             break;
         }
         inputBuffer[readBytes] = '\0';
@@ -110,11 +109,11 @@ void Bot::execLoop()
         if (!_isAuthDone)
             verifyAuthStatus(serverStream);
         else
-            dispatchCommand(serverStream);
+            handleCommand(serverStream);
     }
 }
 
-std::string Bot::stripWhitespaces(const std::string &rawStr)
+std::string Bot::removeSpaces(const std::string &rawStr)
 {
     size_t startPos = rawStr.find_first_not_of(" \t\r\n\0");
     if (startPos == std::string::npos) return "";
@@ -122,7 +121,7 @@ std::string Bot::stripWhitespaces(const std::string &rawStr)
     return rawStr.substr(startPos, endPos - startPos + 1);
 }
 
-std::string Bot::parsePayload(std::string srcMsg)
+std::string Bot::parseInput(std::string srcMsg)
 {
     size_t delimiterLocation = srcMsg.find(" ");
     if (delimiterLocation == std::string::npos) return "";
@@ -134,7 +133,7 @@ std::string Bot::parsePayload(std::string srcMsg)
     return srcMsg;
 }
 
-void Bot::dispatchCommand(std::string fullMsg)
+void Bot::handleCommand(std::string fullMsg)
 {
     if (fullMsg.find("PRIVMSG") == std::string::npos)
         return;
@@ -148,8 +147,8 @@ void Bot::dispatchCommand(std::string fullMsg)
     }
 
     // Commandes renommées : !INFO, !STATUS, !WISDOM
-    std::string macroTrigger = parsePayload(fullMsg);
-    macroTrigger = stripWhitespaces(macroTrigger);
+    std::string macroTrigger = parseInput(fullMsg);
+    macroTrigger = removeSpaces(macroTrigger);
 
     if (senderPseudo.empty()) return;
 

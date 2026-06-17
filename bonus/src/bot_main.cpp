@@ -12,9 +12,8 @@ int main(int argc, char *argv[])
 
     try
     {
-        // Nom de classe personnalisé et instanciation propre
         Bot instanceBot(targetHost, targetPort, netPassword);
-        instanceBot.establishLink();
+        instanceBot.connectToServer();
         instanceBot.execLoop();
     }
     catch (const std::exception &err)
