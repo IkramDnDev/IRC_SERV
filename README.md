@@ -416,7 +416,7 @@ AI was **not** used to write the core implementation of the project. All design 
 
 Made with ☕ and sleepless nights at **42** by
 
-[**mez-zahi**](https://github.com/MOH-SSIN) · [**idahhan**](https://github.com/IkramDnDev) · [**sellayni**](https://github.com/sellayni)
+[**mez-zahi**](https://github.com/MOH-SSIN) · [**ikram**](https://github.com/IkramDnDev) · [**sellayni**](https://github.com/sellayni)
 
 ---
 
