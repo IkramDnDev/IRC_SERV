@@ -127,6 +127,7 @@ Here is a preview of the graphical interface of the `ft_irc` server when launche
 ### IRC Server — Startup Screen
 > The server displays a custom ASCII banner with the current port, masked password, and running status.
 
+<!-- ![ft_irc Server](images/1.png) -->
 ![ft_irc Server](images/1.png)
 
 ### IRC Bot — Startup Screen
@@ -415,7 +416,7 @@ AI was **not** used to write the core implementation of the project. All design 
 
 Made with ☕ and sleepless nights at **42** by
 
-[**mez-zahi**](https://github.com/MOH-SSIN) · [**idahhan**](https://github.com/idahhan) · [**sellayni**](https://github.com/sellayni)
+[**mez-zahi**](https://github.com/MOH-SSIN) · [**idahhan**](https://github.com/IkramDnDev) · [**sellayni**](https://github.com/sellayni)
 
 ---
 
