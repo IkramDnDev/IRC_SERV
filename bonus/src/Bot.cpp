@@ -1,6 +1,7 @@
 #include "../includes/Bot.hpp"
 
-const std::string Bot::wisdomQuotes[15] = {
+const std::string Bot::wisdomQuotes[15] =
+{
     "Talk is cheap. Show me the code. - Linus Torvalds",
     "Programs must be written for people to read. - Abelson & Sussman",
     "Simplicity is the soul of efficiency. - Austin Freeman",
@@ -216,3 +217,47 @@ void Bot::handleCommand(std::string fullMsg)
         throw std::runtime_error("Fatal: Connection lost during send.");
     }
 }
+
+// void Bot::handleCommand(std::string fullMsg)
+// {
+//     if (fullMsg.find("PRIVMSG") == std::string::npos)
+//         return;
+
+//     std::string senderPseudo = "";
+//     if (fullMsg[0] == ':')
+//     {
+//         size_t bangSign = fullMsg.find("!");
+//         if (bangSign != std::string::npos)
+//             senderPseudo = fullMsg.substr(1, bangSign - 1);
+//     }
+
+//     // Commandes renommees : !INFO, !STATUS, !WISDOM
+//     std::string macroTrigger = parseInput(fullMsg);
+//     macroTrigger = removeSpaces(macroTrigger);
+
+//     if (senderPseudo.empty()) return;
+
+//     if (macroTrigger == "!INFO")
+//     {
+//         std::string res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+//     else if (macroTrigger == "!STATUS")
+//     {
+//         std::time_t currentTime = std::time(0); 
+//         std::tm *parts = std::localtime(&currentTime);
+        
+//         std::stringstream formattingStream;
+//         formattingStream << "PRIVMSG " << senderPseudo << " :[Server Time] " 
+//                          << parts->tm_hour << "h " << parts->tm_min << "m " << parts->tm_sec << "s\r\n";
+        
+//         std::string res = formattingStream.str();
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+//     else if (macroTrigger == "!WISDOM")
+//     {
+//         int randomizedPick = std::rand() % 15;
+//         std::string res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
+//         send(_socketId, res.c_str(), res.size(), 0);
+//     }
+// }
