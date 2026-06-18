@@ -420,6 +420,6 @@ Made with ☕ and sleepless nights at **42** by
 
 ---
 
-*ft_irc © 2025 — 42 School Project*
+*ft_irc © 2026 — 42 School Project*
 
 </div>
