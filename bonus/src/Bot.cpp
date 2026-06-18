@@ -159,10 +159,11 @@ void Bot::printBanner(void)
     std::cout << BLUE  << "  ════════════════════════════════════════════════\n";
     std::cout << RESET;
 }
+
 void Bot::handleCommand(std::string fullMsg)
 {
     if (fullMsg.find("PRIVMSG") == std::string::npos)
-        return;
+        return ;
 
     // FIX : prendre entre ':' et le premier espace
     std::string senderPseudo = "";
@@ -170,38 +171,49 @@ void Bot::handleCommand(std::string fullMsg)
     {
         size_t spacePos = fullMsg.find(' ');
         if (spacePos != std::string::npos)
-            senderPseudo = fullMsg.substr(1, spacePos - 1); // "mohcine"
+            senderPseudo = fullMsg.substr(1, spacePos - 1);// "mohcine"
     }
 
     std::string macroTrigger = parseInput(fullMsg);
     macroTrigger = removeSpaces(macroTrigger);
-    
+
     std::cout << "sender: [" << senderPseudo << "] command: [" << macroTrigger << "]" << std::endl;
 
-    if (senderPseudo.empty()) return;
+    if (senderPseudo.empty())
+        return ;
+
+    std::string res = "";
 
     if (macroTrigger == "!INFO")
     {
-        std::string res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
-        send(_socketId, res.c_str(), res.size(), 0);
+        res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
     }
     else if (macroTrigger == "!STATUS")
     {
         std::time_t currentTime = std::time(0); 
         std::tm *parts = std::localtime(&currentTime);
         
-        std::stringstream formattingStream;
-        formattingStream << "PRIVMSG " << senderPseudo << " :[Server Time] " 
-                         << parts->tm_hour << "h " << parts->tm_min << "m " << parts->tm_sec << "s\r\n";
-        
-        std::string res = formattingStream.str();
-        send(_socketId, res.c_str(), res.size(), 0);
+        std::stringstream ss;
+        ss << "PRIVMSG " << senderPseudo << " :[Server Time] " 
+           << parts->tm_hour << "h " 
+           << parts->tm_min  << "m " 
+           << parts->tm_sec  << "s\r\n";
+        res = ss.str();
     }
     else if (macroTrigger == "!WISDOM")
     {
         int randomizedPick = std::rand() % 15;
-        std::string res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
-        send(_socketId, res.c_str(), res.size(), 0);
+        res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
+    }
+    else
+        return ; // commande inconnue
+
+    if (send(_socketId, res.c_str(), res.size(), 0) < 0)
+    {
+        std::cerr << ">> Error: send() failed for command: " << macroTrigger << std::endl;
+        // close(_socketId);
+        // _socketId = -1;
+        throw std::runtime_error("Fatal: Connection lost during send.");
     }
 }
 
