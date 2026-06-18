@@ -37,9 +37,7 @@ void parse_message(const std::string &msg_line, Client &client, Server &server)
         return;
 
     if (client.isAuthenticated() == false)
-    {
         return;
-    }
 
     if (msg.command == "JOIN")
         handle_join_request(server, client, msg);

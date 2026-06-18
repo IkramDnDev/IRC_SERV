@@ -37,6 +37,19 @@ std::map<int , Client> & Server::getAllClients() { return (_clients); }
 
 //////////
 
+void Server::closeSockets()
+{
+	for (size_t index = 0; index < _clients.size(); index++)
+	{
+		int clientFd = _clients[index].getSocket();
+
+		if (clientFd != -1)
+			close(clientFd);
+	}
+
+	if (_serverSocket != -1)
+		close(_serverSocket);
+}
 
 void Client::envoyerMessage(const std::string &message)
 {
@@ -64,10 +77,18 @@ void Server::removeClient(int index)
     if (!client)
 		return ;
     /*
-        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        !!  attention : apres suppression dyal 'client' avec index 5ase mool channel i suprimer client man channel ok !! !!
-        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!   remove from all channels   !!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     */
+    std::map<std::string, Channel> &channels = this->getChannels();
+
+    for (std::map<std::string, Channel>::iterator it = channels.begin();
+         it != channels.end();
+         ++it)
+    {
+        it->second.removeMember(client);
+    }
 }
 
 void Server::disconnectClient(size_t index)

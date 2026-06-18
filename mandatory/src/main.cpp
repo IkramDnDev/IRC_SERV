@@ -13,15 +13,17 @@ int main(int argc, char **argv)
 {
     if (!parseArguments(argc, argv))
         return (1);
+    Server server(std::atoi(argv[1]), std::string(argv[2]));
     try
     {
-        Server server(std::atoi(argv[1]), std::string(argv[2]));
         process_signal();
         server.initServer();
         server.run();
+        server.closeSockets();
     }
     catch(const std::exception &e)
     {
+        server.closeSockets();
         std::cerr << e.what() << "\n";
     }
     return (0);

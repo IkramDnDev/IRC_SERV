@@ -37,6 +37,7 @@ class Server
         void                                removeClient(int index);
         void                                printBanner(void);
         void                                prodcastNickUpdated(Client &client, const std::string &oldNickname);
+        void                                closeSockets();
         Client*                             findClientByNickname(const std::string& nickname);
     //6
         std::map<int , Client> &            getAllClients();

@@ -35,7 +35,7 @@ void Channel::removeMember(Client* client)
     }
 }
 
-// Vérifie si un client est présent dans ce canal
+// Verifie si un client est present dans ce canal
 bool Channel::isMember(Client* client)
 {
     if (!client)
@@ -49,7 +49,7 @@ bool Channel::isMember(Client* client)
     return false;
 }
 
-// Envoie le message à tous les membres du canal (sauf à senderFd)
+// Envoie le message a tous les membres du canal (sauf a senderFd)
 void Channel::broadcast(const std::string &message, int senderFd)
 {
     std::vector<Client*>::iterator it;
@@ -60,5 +60,5 @@ void Channel::broadcast(const std::string &message, int senderFd)
     }
 }
 
-//je doi faire channel pour prowdacst de chngemnt de nick
+//je doi faire channel pour prowdacst de changemnt de nick
 //je dois faire une boucle dans le whois.cpp pour channels

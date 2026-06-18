@@ -1,6 +1,6 @@
 CPP = c++
 # d'inclure directement les headers
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./mandatory/includes -I./bonus/includes
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # --- MANDATORY (SERVEUR) ---
 NAME = ircserv
@@ -33,11 +33,11 @@ HEADERS = ./mandatory/includes/Utils.hpp \
 NAME_BOT = ircbot
 
 SRCS_BOT = ./bonus/src/bot_main.cpp \
-           ./bonus/src/Bot.cpp ./bonus/src/Utlis.cpp
+           ./bonus/src/Bot.cpp ./bonus/src/Utils.cpp
 
 OBJS_BOT = $(SRCS_BOT:.cpp=.o)
 
-HEADERS_BOT = ./bonus/includes/Bot.hpp ./bonus/includes/Utlis.hpp
+HEADERS_BOT = ./bonus/includes/Bot.hpp ./bonus/includes/Utils.hpp
 
 # Colors 
 GREEN  = \033[92;5;118m
