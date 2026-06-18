@@ -56,7 +56,7 @@ void Bot::connectToServer()
 
     if (connect(_socketId, lookupResults->ai_addr, lookupResults->ai_addrlen) < 0)
     {
-        // Pas besoin de close(_socketId)
+        // Pas besoin de close(_socketId) deja 3ndra ~Bot()
         freeaddrinfo(lookupResults);
         throw std::runtime_error("Fatal: TCP connection handshake failed.");
     }
@@ -82,7 +82,7 @@ void Bot::sendHandshake()
 
 void Bot::verifyAuthStatus(const std::string &srvMsg)
 {
-    if (srvMsg.find("464") != std::string::npos)
+    if (srvMsg.find("464") != std::string::npos)//aussi deja 3ndra ~Bot()
         throw std::runtime_error("Access Denied: Wrong IRC Password.");
     else if (srvMsg.find("001") != std::string::npos)
     {
@@ -212,8 +212,7 @@ void Bot::handleCommand(std::string fullMsg)
     if (send(_socketId, res.c_str(), res.size(), 0) < 0)
     {
         std::cerr << ">> Error: send() failed for command: " << macroTrigger << std::endl;
-        // close(_socketId);
-        // _socketId = -1;
+        // close(_socketId);//aussi 3ndna ~Bot()
         throw std::runtime_error("Fatal: Connection lost during send.");
     }
 }
