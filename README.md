@@ -97,7 +97,7 @@ The server follows an **event-driven, single-threaded** architecture:
 
 ```
 ┌─────────────────────────────────────────────┐
-│                  ft_irc Server               │
+│                  ft_irc Server              │
 │                                             │
 │  ┌──────────┐     ┌──────────────────────┐  │
 │  │  poll()  │────▶│   Event Loop         │  │
@@ -416,7 +416,7 @@ AI was **not** used to write the core implementation of the project. All design 
 
 Made with ☕ and sleepless nights at **42** by
 
-[**MEZ_ZAHI**](https://github.com/MOH-SSIN) · [**IDAHHAN**](https://github.com/IkramDnDev) · [**SELLYANI**](https://github.com/sellayni)
+[**MEZ_ZAHI**](https://github.com/MOH-SSIN) · [**IDAHHAN**](https://github.com/IkramDnDev) · [**SELLYANI**](https://github.com/ELLYANI)
 
 ---
 
