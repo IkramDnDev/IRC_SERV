@@ -49,12 +49,13 @@ bool NickNameValide(const Message & msg)
     return true;
 }
 
-bool check_Dupplicated(Message msg, std::map<int, Client>& clients)
+bool check_Dupplicated(Message msg, std::map<int, Client>& clients, int currentClientSocket)
 {
     std::map<int, Client>::iterator it = clients.begin();
     while (it != clients.end())
     {
-        if (it->second.getNickname() == msg.args[0] && it->second.isAuthenticated())
+        //verifie si un autre client mais pas le meme client ok !
+        if (it->second.getSocket() != currentClientSocket && it->second.getNickname() == msg.args[0])
         {
             return true;
         }
@@ -77,7 +78,7 @@ void verify_names (Client& c, Message msg, std::map<int, Client>& allClients)
             c.envoyerMessage(ERR_ERRONEUSNICKNAME(msg.args[0]));
             return ;
         }
-        if (check_Dupplicated(msg, allClients))
+        if (check_Dupplicated(msg, allClients, c.getSocket()))
         {
             c.envoyerMessage(ERR_NICKNAMEINUSE(msg.args[0]));
             return ;
@@ -133,7 +134,7 @@ void UpdateNickname(Client &client, Server &server, Message msg, std::map<int, C
         client.envoyerMessage(ERR_ERRONEUSNICKNAME(msg.args[0]));
         return ;
     }
-    if (check_Dupplicated(msg, clients))
+    if (check_Dupplicated(msg, clients, client.getSocket()))
     {
         client.envoyerMessage(ERR_NICKNAMEINUSE(msg.args[0]));
         return ;
