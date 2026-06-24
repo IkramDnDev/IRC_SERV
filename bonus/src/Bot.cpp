@@ -167,27 +167,31 @@ void Bot::handleCommand(std::string fullMsg)
         return ;
 
     // FIX : prendre entre ':' et le premier espace
-    std::string senderPseudo = "";
+    std::string senderNick = "";
     if (fullMsg[0] == ':')
     {
+        size_t bangPos  = fullMsg.find('!');
         size_t spacePos = fullMsg.find(' ');
-        if (spacePos != std::string::npos)
-            senderPseudo = fullMsg.substr(1, spacePos - 1);// "mohcine"
+        // ✅ وقف عند '!' باش تاخد nick فقط
+        if (bangPos != std::string::npos && bangPos < spacePos)
+            senderNick = fullMsg.substr(1, bangPos - 1);
+        else if (spacePos != std::string::npos)
+            senderNick = fullMsg.substr(1, spacePos - 1);
     }
 
     std::string macroTrigger = parseInput(fullMsg);
     macroTrigger = removeSpaces(macroTrigger);
 
-    std::cout << "sender: [" << senderPseudo << "] command: [" << macroTrigger << "]" << std::endl;
+    std::cout << "sender: [" << senderNick << "] command: [" << macroTrigger << "]" << std::endl;
 
-    if (senderPseudo.empty())
+    if (senderNick.empty())
         return ;
 
     std::string res = "";
 
     if (macroTrigger == "!INFO")
     {
-        res = "PRIVMSG " + senderPseudo + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
+        res = "PRIVMSG " + senderNick + " :[System Bot] Commands available: !INFO, !STATUS, !WISDOM\r\n";
     }
     else if (macroTrigger == "!STATUS")
     {
@@ -195,7 +199,7 @@ void Bot::handleCommand(std::string fullMsg)
         std::tm *parts = std::localtime(&currentTime);
         
         std::stringstream ss;
-        ss << "PRIVMSG " << senderPseudo << " :[Server Time] " 
+        ss << "PRIVMSG " << senderNick << " :[Server Time] " 
            << parts->tm_hour << "h " 
            << parts->tm_min  << "m " 
            << parts->tm_sec  << "s\r\n";
@@ -204,7 +208,7 @@ void Bot::handleCommand(std::string fullMsg)
     else if (macroTrigger == "!WISDOM")
     {
         int randomizedPick = std::rand() % 15;
-        res = "PRIVMSG " + senderPseudo + " :" + wisdomQuotes[randomizedPick] + "\r\n";
+        res = "PRIVMSG " + senderNick + " :" + wisdomQuotes[randomizedPick] + "\r\n";
     }
     else
         return ; // commande inconnue

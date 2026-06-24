@@ -1,8 +1,14 @@
 #include "../includes/Channel.hpp"
 
-Channel::Channel() : _nameChannel("") {}
+Channel::Channel() :
+    _nameChannel(""), _topic(""), _inviteOnly(false),
+    _topicRestricted(false), _hasKey(false), _userLimit(0), _hasUserLimit(false)
+{}
 
-Channel::Channel(std::string name) : _nameChannel(name) {}
+Channel::Channel(std::string name) :
+    _nameChannel(name), _topic(""), _inviteOnly(false),
+    _topicRestricted(false), _hasKey(false), _userLimit(0), _hasUserLimit(false)
+{}
 
 Channel::~Channel() {}
 
@@ -33,6 +39,8 @@ void Channel::removeMember(Client* client)
             break;
         }
     }
+    // Si le client quitte le channel, on l'enleve aussi de la liste des operators
+    removeOperator(client);
 }
 
 // Verifie si un client est present dans ce canal
@@ -60,5 +68,126 @@ void Channel::broadcast(const std::string &message, int senderFd)
     }
 }
 
-//je doi faire channel pour prowdacst de changemnt de nick
-//je dois faire une boucle dans le whois.cpp pour channels
+// =====================================================
+// ====================  TOPIC  =======================
+// =====================================================
+
+std::string Channel::getTopic() const { return this->_topic; }
+
+void Channel::setTopic(const std::string &topic) { this->_topic = topic; }
+
+// =====================================================
+// ===========  MODE : operators (+o)  ================
+// =====================================================
+
+bool Channel::isOperator(Client* client)
+{
+    if (!client)
+        return false;
+    std::vector<Client*>::iterator it;
+    for (it = this->_operators.begin(); it != this->_operators.end(); ++it)
+    {
+        if (*it == client)
+            return true;
+    }
+    return false;
+}
+
+void Channel::addOperator(Client* client)
+{
+    if (client && !isOperator(client))
+        this->_operators.push_back(client);
+}
+
+void Channel::removeOperator(Client* client)
+{
+    if (!client)
+        return;
+    std::vector<Client*>::iterator it;
+    for (it = this->_operators.begin(); it != this->_operators.end(); ++it)
+    {
+        if (*it == client)
+        {
+            this->_operators.erase(it);
+            break;
+        }
+    }
+}
+
+// =====================================================
+// ===========  MODE : invite-only (+i)  ===============
+// =====================================================
+
+bool Channel::isInviteOnly() const { return this->_inviteOnly; }
+
+void Channel::setInviteOnly(bool value) { this->_inviteOnly = value; }
+
+// =====================================================
+// ===========  MODE : topic restricted (+t)  ==========
+// =====================================================
+
+bool Channel::isTopicRestricted() const { return this->_topicRestricted; }
+
+void Channel::setTopicRestricted(bool value) { this->_topicRestricted = value; }
+
+// =====================================================
+// ===========  MODE : key / password (+k)  ============
+// =====================================================
+
+bool Channel::hasKey() const { return this->_hasKey; }
+
+std::string Channel::getKey() const { return this->_key; }
+
+void Channel::setKey(const std::string &key)
+{
+    this->_key = key;
+    this->_hasKey = true;
+}
+
+void Channel::removeKey()
+{
+    this->_key.clear();
+    this->_hasKey = false;
+}
+
+// =====================================================
+// ===========  MODE : user limit (+l)  ================
+// =====================================================
+
+bool Channel::hasUserLimit() const { return this->_hasUserLimit; }
+
+int Channel::getUserLimit() const { return this->_userLimit; }
+
+void Channel::setUserLimit(int limit) // handl overflow apres 
+{
+    this->_userLimit = limit;
+    this->_hasUserLimit = true;
+}
+
+void Channel::removeUserLimit()
+{
+    this->_userLimit = 0;
+    this->_hasUserLimit = false;
+}
+
+// =====================================================
+// ===========  MODE : string complet  =================
+// =====================================================
+
+std::string Channel::getModeString() const
+{
+    std::string modes = "+";
+
+    if (this->_inviteOnly)
+        modes += "i";
+    if (this->_topicRestricted)
+        modes += "t";
+    if (this->_hasKey)
+        modes += "k";
+    if (this->_hasUserLimit)
+        modes += "l";
+
+    if (modes == "+")
+        return "";
+    return modes;
+}

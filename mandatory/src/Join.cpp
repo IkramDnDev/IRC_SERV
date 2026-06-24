@@ -5,11 +5,6 @@
 
 void handle_join_request(Server &server, Client &client, Message &msg)
 {
-    (void)server;
-    (void)client;
-    (void)msg;
-    //cette code selemnt pour tester les channels pour la commande Whois
-    /*
     if (msg.args.empty())
         return;
 
@@ -18,36 +13,51 @@ void handle_join_request(Server &server, Client &client, Message &msg)
     if (channel_name[0] != '#')
         channel_name = "#" + channel_name;
 
-    // On ajoute le client dans le canal
-    // Dans handle_join_request :
-    server.getChannels()[channel_name].addMember(&client);
+    Channel &channel = server.getChannels()[channel_name];
 
-    // SI TU AS UN SETTER, TU FAIS ÇA :
-    server.getChannels()[channel_name].setName(channel_name);
+    channel.setName(channel_name);
 
-    // ==================== CODE DE TEST SEULEMENT ====================
-    std::cout << "\n--- [TEST JOIN] DEBUT DU VERIFICATION ---" << std::endl;
-    
-    // 1. On récupère le canal qu'on vient de cibler
-    Channel &test_channel = server.getChannels()[channel_name];
-    
-    // 2. On affiche la taille du vecteur _members de ce canal
-    std::cout << "Nom du canal cree : " << test_channel.getName() << std::endl;
-    std::cout << "Nombre de membres dans " << channel_name << " : " << test_channel.getMembers().size() << std::endl;
-    
-    // 3. On vérifie directement si notre client est dedans avec isMember
-    if (test_channel.isMember(&client))
+    bool firstUser = channel.getMembers().empty();
+
+    if (!channel.isMember(&client))
+        channel.addMember(&client);
+
+    if (firstUser)
+        channel.addOperator(&client);
+
+    std::string joinMsg =
+        ":" + client.getNickname() + "!" +
+        client.getUsername() + "@" +
+        client.getHostName() +
+        " JOIN :" + channel_name + "\r\n";
+
+    channel.broadcast(joinMsg, client.getSocket());
+
+    // NAMES reply
+    std::string names;
+
+    const std::vector<Client *> &members = channel.getMembers();
+
+    for (size_t i = 0; i < members.size(); i++)
     {
-        std::cout << "✅ SUCCESS : Le client '" << client.getNickname() << "' (Adresse: " << &client << ") est bien dans le canal !" << std::endl;
-    }
-    else
-    {
-        std::cout << "❌ ERROR : Le client n'est PAS trouve dans le canal !" << std::endl;
-    }
-    std::cout << "--- [TEST JOIN] FIN DU VERIFICATION ---\n" << std::endl;
-    // ================================================================
+        if (channel.isOperator(members[i]))
+            names += "@";
 
-    std::string reply = ":" + client.getNickname() + "!" + client.getUsername() + "@" + client.getHostName() + " JOIN :" + channel_name + "\r\n";
-    client.envoyerMessage(reply);
-    */
+        names += members[i]->getNickname();
+
+        if (i + 1 < members.size())
+            names += " ";
+    }
+
+    client.envoyerMessage(
+        ":IRCServer 353 " +
+        client.getNickname() +
+        " = " + channel_name +
+        " :" + names + "\r\n");
+
+    client.envoyerMessage(
+        ":IRCServer 366 " +
+        client.getNickname() +
+        " " + channel_name +
+        " :End of /NAMES list\r\n");
 }

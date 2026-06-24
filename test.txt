@@ -1,0 +1,10 @@
+# wach 5asni affchier error f les command li 5at2in f authentification 
+# nick "name"
+# wach f bot  n affchier message ila ktbe chihaja mn ghhir 3 commande li drt 
+#  MODE #1337 - WX nttl3 error ola nkhliha hka 
+# MODE #1337 +it
+:said!said@127.0.0.1 MODE #1337 +i+t
+# hnaya wx k o t bla parametre ndowzhom ola nttl3 error    +l san limit tahiya wx ttal3 error parametre ou non . 
+
+
+

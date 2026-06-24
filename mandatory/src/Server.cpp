@@ -94,7 +94,7 @@ void Server::removeClient(int index)
 void Server::disconnectClient(size_t index)
 {
     int client_fd = _fds[index].fd;
-
+ 
     close(client_fd);
 
     _fds.erase(_fds.begin() + index);

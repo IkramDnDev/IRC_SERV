@@ -20,6 +20,20 @@
 #define ERR_ALREADYREGISTRED(target)                            ":" + IRC_SERVER_PREFIX + " 462 " + target + " :You may not reregister " + IRC_LINE_END
 #define ERR_PASSWDMISMATCH(target)                              ":" + IRC_SERVER_PREFIX + " 464 " + target + " :Password incorrect " + IRC_LINE_END
 
+//--- AJOUTE pour TOPIC / MODE / PRIVMSG ---
+#define ERR_NOSUCHCHANNEL(target, channel)                      ":" + IRC_SERVER_PREFIX + " 403 " + target + " " + channel + " :No such channel " + IRC_LINE_END
+#define ERR_CANNOTSENDTOCHAN(target, channel)                   ":" + IRC_SERVER_PREFIX + " 404 " + target + " " + channel + " :Cannot send to channel " + IRC_LINE_END
+#define ERR_NORECIPIENT(target, command)                        ":" + IRC_SERVER_PREFIX + " 411 " + target + " :No recipient given (" + command + ") " + IRC_LINE_END
+#define ERR_NOTEXTTOSEND(target)                                ":" + IRC_SERVER_PREFIX + " 412 " + target + " :No text to send " + IRC_LINE_END
+#define ERR_NOTONCHANNEL(target, channel)                       ":" + IRC_SERVER_PREFIX + " 442 " + target + " " + channel + " :You're not on that channel " + IRC_LINE_END
+#define ERR_UNKNOWNMODE(target, modeChar)                       ":" + IRC_SERVER_PREFIX + " 472 " + target + " " + modeChar + " :is unknown mode char to me " + IRC_LINE_END
+#define ERR_CHANOPRIVSNEEDED(target, channel)                   ":" + IRC_SERVER_PREFIX + " 482 " + target + " " + channel + " :You're not channel operator " + IRC_LINE_END
+#define ERR_USERNOTINCHANNEL(target, nick, channel)             ":" + IRC_SERVER_PREFIX + " 441 " + target + " " + nick + " " + channel + " :They aren't on that channel " + IRC_LINE_END
+
+#define RPL_TOPIC(target, channel, topic)                       ":" + IRC_SERVER_PREFIX + " 332 " + target + " " + channel + " :" + topic + IRC_LINE_END
+#define RPL_NOTOPIC(target, channel)                            ":" + IRC_SERVER_PREFIX + " 331 " + target + " " + channel + " :No topic is set " + IRC_LINE_END
+#define RPL_CHANNELMODEIS(target, channel, modes)               ":" + IRC_SERVER_PREFIX + " 324 " + target + " " + channel + " " + modes + IRC_LINE_END
+
 //Replays :
 #define RPL_WELCOME(target, msg)                                ":" + IRC_SERVER_PREFIX + " 001 " + target + " :" + msg + IRC_LINE_END
 #define RPL_NICK(oldnick, username, userhost, newnick)          ":" + oldnick + "!" + username + "@" + userhost + " NICK :" + newnick + IRC_LINE_END
