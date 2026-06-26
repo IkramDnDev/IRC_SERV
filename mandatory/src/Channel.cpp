@@ -1,13 +1,21 @@
 #include "../includes/Channel.hpp"
 
-Channel::Channel() :
-    _nameChannel(""), _topic(""), _inviteOnly(false),
-    _topicRestricted(false), _hasKey(false), _userLimit(0), _hasUserLimit(false)
+Channel::Channel() : _nameChannel(""), 
+                     _topic(""),
+                     _inviteOnly(false),
+                     _topicRestricted(false),
+                     _hasKey(false),
+                     _userLimit(0),
+                     _hasUserLimit(false)
 {}
 
-Channel::Channel(std::string name) :
-    _nameChannel(name), _topic(""), _inviteOnly(false),
-    _topicRestricted(false), _hasKey(false), _userLimit(0), _hasUserLimit(false)
+Channel::Channel(std::string name) : _nameChannel(name),
+                                     _topic(""),
+                                     _inviteOnly(false),
+                                     _topicRestricted(false),
+                                     _hasKey(false),
+                                     _userLimit(0),
+                                     _hasUserLimit(false)
 {}
 
 Channel::~Channel() {}
@@ -76,6 +84,9 @@ std::string Channel::getTopic() const { return this->_topic; }
 
 void Channel::setTopic(const std::string &topic) { this->_topic = topic; }
 
+// ->
+bool Channel::hasTopic() const { return _topicRestricted; }
+
 // =====================================================
 // ===========  MODE : operators (+o)  ================
 // =====================================================
@@ -122,6 +133,37 @@ bool Channel::isInviteOnly() const { return this->_inviteOnly; }
 
 void Channel::setInviteOnly(bool value) { this->_inviteOnly = value; }
 
+// -> 
+
+void Channel::addInvitedUser(Client* client)
+{
+    if (!client) return;
+    for (size_t i = 0; i < _invitedUsers.size(); ++i)
+        if (_invitedUsers[i] == client) return;
+    _invitedUsers.push_back(client);
+}
+
+void Channel::removeInvitedUser(Client* client)
+{
+    if (!client) return;
+    for (std::vector<Client*>::iterator it = _invitedUsers.begin(); it != _invitedUsers.end(); ++it)
+    {
+        if (*it == client)
+        {
+            _invitedUsers.erase(it);
+            break;
+        }
+    }
+}
+
+bool Channel::isInvited(Client* client) const
+{
+    if (!client) return false;
+    for (size_t i = 0; i < _invitedUsers.size(); ++i)
+        if (_invitedUsers[i] == client) return true;
+    return false;
+}
+
 // =====================================================
 // ===========  MODE : topic restricted (+t)  ==========
 // =====================================================
@@ -148,6 +190,14 @@ void Channel::removeKey()
 {
     this->_key.clear();
     this->_hasKey = false;
+}
+
+// ->
+
+bool Channel::checkPassword(const std::string& pass) const
+{
+    if (!_hasKey) return true;
+    return _key == pass;
 }
 
 // =====================================================
@@ -191,3 +241,4 @@ std::string Channel::getModeString() const
         return "";
     return modes;
 }
+

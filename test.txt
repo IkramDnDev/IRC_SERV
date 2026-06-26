@@ -8,3 +8,11 @@
 
 
 # send file booot privmsg
+
+-----------------------------------
+mode #1337 +t *********
+:ikram!ikram@127.0.0.1 MODE #1337 +t
+topic #1337
+:IRCServer 331 ikram #1337 :No topic is set 
+
+----------------------------------

@@ -38,4 +38,16 @@
 #define RPL_WELCOME(target, msg)                                ":" + IRC_SERVER_PREFIX + " 001 " + target + " :" + msg + IRC_LINE_END
 #define RPL_NICK(oldnick, username, userhost, newnick)          ":" + oldnick + "!" + username + "@" + userhost + " NICK :" + newnick + IRC_LINE_END
 
+//
+#define RPL_ENDOFNAMES(client, channel)                         ":" + IRC_SERVER_PREFIX + " 366 " + client + " " + channel + " :End of /NAMES list" + IRC_LINE_END
+#define RPL_NAMREPLY(client, channel, names)                    ":" + IRC_SERVER_PREFIX + " 353 " + client + " = " + channel + " :" + names + IRC_LINE_END
+
+#define ERR_BADCHANMASK(client, channel)                        ":" + IRC_SERVER_PREFIX + " 476 " + client + " " + channel + " :Bad Channel Mask" + IRC_LINE_END
+#define ERR_INVITEONLYCHAN(client, channel)                     ":" + IRC_SERVER_PREFIX + " 473 " + client + " " + channel + " :Cannot join channel (+i)" + IRC_LINE_END
+#define ERR_CHANNELISFULL(client, channel)                      ":" + IRC_SERVER_PREFIX + " 471 " + client + " " + channel + " :Channel is full (+l)" + IRC_LINE_END
+#define ERR_BADCHANNELKEY(client, channel)                      ":" + IRC_SERVER_PREFIX + " 475 " + client + " " + channel + " :Cannot join channel (bad key)" + IRC_LINE_END
+#define ERR_USERONCHANNEL(client, channel)                      ":" + IRC_SERVER_PREFIX + " 443 " + client + " " + channel + " :is already on channel" + IRC_LINE_END
+#define RPL_INVITING(client, nick, channel)                     ":" + IRC_SERVER_PREFIX + " 341 " + client + " " + nick + " " + channel + IRC_LINE_END
+//
+
 #endif

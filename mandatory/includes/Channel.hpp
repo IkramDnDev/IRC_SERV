@@ -23,6 +23,8 @@ class Channel
         int                         _userLimit;        // mode +l
         bool                        _hasUserLimit;
 
+        // -> my part
+        std::vector<Client*>        _invitedUsers;
     public :
     //2
         Channel                     (std::string name);
@@ -70,6 +72,17 @@ class Channel
 
     //--- AJOUTE : string complet des modes actifs (ex "+itk") ---
         std::string                 getModeString() const;
+
+
+    // --> my part
+
+    void                        addInvitedUser(Client* client);
+    void                        removeInvitedUser(Client* client);
+    bool                        isInvited(Client* client) const;
+
+    const std::vector<Client*>& getOperators() const;
+    bool                        checkPassword(const std::string& pass) const;
+    bool                        hasTopic() const;
 };
 
 #endif
