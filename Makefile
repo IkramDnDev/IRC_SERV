@@ -18,7 +18,8 @@ SRCS =  ./mandatory/src/main.cpp \
         ./mandatory/src/Kick.cpp \
         ./mandatory/src/parse_message.cpp \
         ./mandatory/src/Whois.cpp \
-        ./mandatory/src/Channel.cpp
+        ./mandatory/src/Channel.cpp \
+        ./mandatory/src/Part.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 

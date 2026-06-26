@@ -40,7 +40,7 @@
 
 //
 #define RPL_ENDOFNAMES(client, channel)                         ":" + IRC_SERVER_PREFIX + " 366 " + client + " " + channel + " :End of /NAMES list" + IRC_LINE_END
-#define RPL_NAMREPLY(client, channel, names)                    ":" + IRC_SERVER_PREFIX + " 353 " + client + " = " + channel + " :" + names + IRC_LINE_END
+#define RPL_NAMREPLY(client, channel, names)                    ":" + IRC_SERVER_PREFIX + " 353 " + client + " = " + channel + " : " + names + IRC_LINE_END
 
 #define ERR_BADCHANMASK(client, channel)                        ":" + IRC_SERVER_PREFIX + " 476 " + client + " " + channel + " :Bad Channel Mask" + IRC_LINE_END
 #define ERR_INVITEONLYCHAN(client, channel)                     ":" + IRC_SERVER_PREFIX + " 473 " + client + " " + channel + " :Cannot join channel (+i)" + IRC_LINE_END

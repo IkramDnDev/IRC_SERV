@@ -1,4 +1,4 @@
- #include "../includes/Utils.hpp"
+#include "../includes/Utils.hpp"
 #include "../includes/Server.hpp"
 #include "../includes/Client.hpp"
 #include "../includes/Message.hpp"
@@ -32,7 +32,7 @@ void handle_kick_request(Server &server, Client &client, Message &msg)
 
     if (msg.args.size() < 2)
     {
-        client.envoyerMessage(ERR_NEEDMOREPARAMS(client.getNickname(), "INVITE"));
+        client.envoyerMessage(ERR_NEEDMOREPARAMS(client.getNickname(), "KICK"));
         return;
     }
     std::string channel_name = msg.args[0];
@@ -91,9 +91,9 @@ void handle_kick_request(Server &server, Client &client, Message &msg)
         }
 
         // Broadcast KICK to all existing members + client removed also before kicking
-        std::string kicknMsg = make_prefix(client) + " KICK " + channel_name + " " + targetClient->getNickname() + " : " + comment + IRC_LINE_END;
-        ch.broadcast(kicknMsg, client.getSocket());
-        client.envoyerMessage(kicknMsg);
+        std::string kickMsg = make_prefix(client) + " KICK " + channel_name + " " + targetClient->getNickname() + " : " + comment + IRC_LINE_END;
+        ch.broadcast(kickMsg, client.getSocket());
+        client.envoyerMessage(kickMsg);
 
         ch.removeMember(targetClient);
     }

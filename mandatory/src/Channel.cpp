@@ -104,6 +104,10 @@ bool Channel::isOperator(Client* client)
     return false;
 }
 
+// ->
+
+const std::vector<Client*>& Channel::getOperators() const { return _operators; }
+
 void Channel::addOperator(Client* client)
 {
     if (client && !isOperator(client))
