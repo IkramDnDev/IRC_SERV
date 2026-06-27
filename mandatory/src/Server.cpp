@@ -84,7 +84,7 @@ void Server::removeClient(int index)
         if (it->first == index)
         {
             client = &it->second;
-             
+            clients.erase(it);
             break ;
         }
     }
