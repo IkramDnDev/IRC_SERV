@@ -74,12 +74,16 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
         ch.broadcast(partMsg, client.getSocket());
         client.envoyerMessage(partMsg);
 
+        bool wasOperator = ch.isOperator(&client);
+        
         ch.removeMember(&client);
-        if (ch.isInvited(&client))
-            ch.removeInvitedUser(&client);
-        if (ch.isOperator(&client))
+        
+        if (ch.getMembers().empty())
+            server.getChannels().erase(channel_name);
+        
+
+        if (wasOperator)
         {
-            ch.removeOperator(&client);
             if (!ch.getMembers().empty() && ch.getOperators().empty())
             {
                 Client *newOp = *ch.getMembers().begin();
@@ -89,6 +93,7 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
             }
         }
         
-        // if (ch.getMembers().empty())
+        if (ch.isInvited(&client))
+            ch.removeInvitedUser(&client);
     }
 }
