@@ -118,6 +118,7 @@ void Server::disconnectClient(size_t index)
 
 //////////
 
+
 void Server::receiveData(size_t index)
 {
     char buffer[1024];

@@ -36,3 +36,31 @@ nick hiba
 user hiba 0 * hiba 
 
 */
+
+
+
+
+====================================================================
+
+Message msg;
+msg.command = "QUIT";
+msg.args.push_back("Connection closed");
+Client *clientPtr = findClientByFd(clientFd);
+if (clientPtr)
+    handle_quit_request(*this, *clientPtr, msg);
+
+
+
+*************************
+
+
+Client* Server::findClientByFd(int fd)
+{
+    std::map<int, Client>::iterator it = _clients.find(fd);
+    if (it == _clients.end())
+        return NULL;
+    return &(it->second);
+}
+
+
+====================================================================
