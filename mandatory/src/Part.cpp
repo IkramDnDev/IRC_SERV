@@ -15,6 +15,7 @@ syntax : PART #channel1,channel2 <reason>
 5 -> broadcast the message to all cliente
 8 -> remove user from : member list, operator list, invited list
 9 -> remove the channel if there is no member in it
+10 -> give the priveleg of operator to the first member in the list if there no other ioperator
 */
 
 void    handle_part_request(Server &server, Client &client, Message &msg)
@@ -81,6 +82,8 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
         if (ch.getMembers().empty())
             server.getChannels().erase(channel_name);
         
+        if (ch.isInvited(&client))
+            ch.removeInvitedUser(&client);
 
         if (wasOperator)
         {
@@ -93,8 +96,6 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
             }
         }
         
-        if (ch.isInvited(&client))
-            ch.removeInvitedUser(&client);
     }
 }
 

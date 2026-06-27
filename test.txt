@@ -16,3 +16,23 @@ topic #1337
 :IRCServer 331 ikram #1337 :No topic is set 
 
 ----------------------------------
+
+
+/*
+
+nc 127.0.0.1 6667
+
+pass pass
+nick mohcine
+user mohcine 0 * mohcine
+
+
+pass pass
+nick ikram
+user ikram 0 * ikram 
+
+pass pass
+nick hiba
+user hiba 0 * hiba 
+
+*/

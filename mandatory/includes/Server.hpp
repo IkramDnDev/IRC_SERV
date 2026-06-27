@@ -45,6 +45,8 @@ class Server
         const std::string&                  getPassword() const;
         int                                 getServerSocket() const;
         std::map<std::string, Channel>&     getChannels();
+        std::vector<struct pollfd>&          getFds();
+        int                                 findIndexClient(int fd);
 };
 
 #endif

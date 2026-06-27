@@ -17,7 +17,6 @@ std::string cleanAndToUpper(const std::string& str)
 
 void parse_message(const std::string &msg_line, Client &client, Server &server)
 {
-    (void)server;
     if (msg_line.empty())
         return;
     Message msg;
@@ -53,6 +52,8 @@ void parse_message(const std::string &msg_line, Client &client, Server &server)
         handle_kick_request(server, client, msg);
     else if (msg.command == "PART")
         handle_part_request(server, client, msg);
+    else if (msg.command == "QUIT")
+        handle_quit_request(server, client, msg);
     else if (msg.command == "WHOIS")
         handle_whois_request(server, client, msg);
     else

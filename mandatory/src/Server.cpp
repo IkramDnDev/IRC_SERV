@@ -35,6 +35,20 @@ std::map<std::string, Channel>& Server::getChannels()  { return this->_channels;
 
 std::map<int , Client> & Server::getAllClients() { return (_clients); }
 
+std::vector<struct pollfd>&  Server::getFds() { return _fds; }
+
+int Server::findIndexClient(int fd)
+{
+    std::vector<struct pollfd> &Fds = this->getFds();
+
+    for (size_t i = 0; i < Fds.size(); ++i)
+    {
+        if (Fds[i].fd == fd)
+            return static_cast<int>(i);
+    }
+    return -1;
+}
+
 //////////
 
 void Server::closeSockets()
@@ -70,7 +84,7 @@ void Server::removeClient(int index)
         if (it->first == index)
         {
             client = &it->second;
-            clients.erase(it);
+             
             break ;
         }
     }
