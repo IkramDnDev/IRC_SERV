@@ -97,3 +97,4 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
             ch.removeInvitedUser(&client);
     }
 }
+

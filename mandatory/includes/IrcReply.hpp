@@ -50,4 +50,5 @@
 #define RPL_INVITING(client, nick, channel)                     ":" + IRC_SERVER_PREFIX + " 341 " + client + " " + nick + " " + channel + IRC_LINE_END
 //
 
+
 #endif

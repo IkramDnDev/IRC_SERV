@@ -47,4 +47,5 @@ void            handle_part_request(Server &server, Client &client, Message &msg
 
 std::string                 make_prefix(Client& client);
 std::vector<std::string>    split(const std::string& s);
+
 #endif

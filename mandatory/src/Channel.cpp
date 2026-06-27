@@ -245,4 +245,3 @@ std::string Channel::getModeString() const
         return "";
     return modes;
 }
-
