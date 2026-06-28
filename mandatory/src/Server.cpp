@@ -48,6 +48,13 @@ int Server::findIndexClient(int fd)
     }
     return -1;
 }
+Client* Server::findClientByFd(int fd)
+{
+    std::map<int, Client>::iterator it = _clients.find(fd);
+    if (it == _clients.end())
+        return NULL;
+    return &(it->second);
+}
 
 //////////
 
@@ -73,36 +80,36 @@ void Client::envoyerMessage(const std::string &message)
 	}
 }
 
-void Server::removeClient(int index)
+void Server::removeClient(int clientFd)
 {
     std::map<int, Client> &clients = this->getAllClients();
-    Client *client = NULL;
+    // Client *client = NULL;
     for(std::map<int, Client>::iterator it = clients.begin();
         it != clients.end();
         it++)
     {
-        if (it->first == index)
+        if (it->first == clientFd)
         {
-            client = &it->second;
+            // client = &it->second;
             clients.erase(it);
             break ;
         }
     }
-    if (!client)
-		return ;
+    // if (!client)
+		// return ;
     /*
         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         !!   remove from all channels   !!
         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     */
-    std::map<std::string, Channel> &channels = this->getChannels();
+    // std::map<std::string, Channel> &channels = this->getChannels();
 
-    for (std::map<std::string, Channel>::iterator it = channels.begin();
-         it != channels.end();
-         ++it)
-    {
-        it->second.removeMember(client);
-    }
+    // for (std::map<std::string, Channel>::iterator it = channels.begin();
+    //      it != channels.end();
+    //      ++it)
+    // {
+    //     it->second.removeMember(client);
+    // }
 }
 
 void Server::disconnectClient(size_t index)
@@ -132,9 +139,15 @@ void Server::receiveData(size_t index)
     }
     if (bytesRead == 0)
     {
-        std::cout << " ● " << RED "[INFO] Client 👤 disconnected on fd " <<  RESET << clientFd << std::endl;
-        this->removeClient(index);
-        this->disconnectClient(index);
+        // std::cout << " ● " << RED "[INFO] Client 👤 disconnected on fd " <<  RESET << clientFd << std::endl;
+        // this->removeClient(clientFd);
+        // this->disconnectClient(index);
+        Message msg;
+        msg.command = "QUIT";
+        msg.args.push_back("Connection closed");
+        Client *clientPtr = findClientByFd(clientFd);
+        if (clientPtr)
+        handle_quit_request(*this, *clientPtr, msg);
         return ;
     }
     buffer[bytesRead] = '\0';

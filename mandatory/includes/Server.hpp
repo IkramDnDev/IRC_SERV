@@ -34,7 +34,7 @@ class Server
         void                                receiveData(size_t clientFd);
         void                                closeConnection(int fd);
         void                                disconnectClient(size_t index);
-        void                                removeClient(int index);
+        void                                removeClient(int clientFd);
         void                                printBanner(void);
         void                                prodcastNickUpdated(Client &client, const std::string &oldNickname);
         void                                closeSockets();
@@ -45,8 +45,10 @@ class Server
         const std::string&                  getPassword() const;
         int                                 getServerSocket() const;
         std::map<std::string, Channel>&     getChannels();
-        std::vector<struct pollfd>&          getFds();
+        std::vector<struct pollfd>&         getFds();
         int                                 findIndexClient(int fd);
+
+        Client*                             findClientByFd(int fd);
 };
 
 #endif
