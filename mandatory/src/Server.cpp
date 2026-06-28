@@ -156,6 +156,15 @@ void Server::receiveData(size_t index)
         return ;
     _clients[clientFd].appendToBuffer(msg);
     std::string bufferData = _clients[clientFd].getBuffer();
+
+    size_t firstNewline = bufferData.find('\n');
+    if (bufferData.size() > 512 && (firstNewline == std::string::npos || firstNewline > 512))
+    {
+        _clients[clientFd].envoyerMessage(ERR_INPUTTOOLONG(_clients[clientFd].getNickname()));
+        _clients[clientFd].clearBuffer();
+        return ;
+    }
+
     size_t pos = 0;
     while ((pos = bufferData.find('\n')) != std::string::npos)
     {

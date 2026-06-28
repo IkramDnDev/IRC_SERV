@@ -11,6 +11,7 @@
 #define RPL_ENDOFWHOIS(requester, nick)                         ":" + IRC_SERVER_PREFIX + " 318 " + requester + " " + nick + " :End of /WHOIS list " + IRC_LINE_END
 #define RPL_WHOISCHANNELS(target, nick, channels)               ":" + IRC_SERVER_PREFIX + " 319 " + target + " " + nick + " :" + channels + IRC_LINE_END
 #define ERR_NOSUCHNICK(client, nick)                            ":" + IRC_SERVER_PREFIX + " 401 " + client + " " + nick + " :No such nick/channel " + IRC_LINE_END
+#define ERR_INPUTTOOLONG(target)                                ":" + IRC_SERVER_PREFIX + " 417 " + target + " :Input line was too long " + IRC_LINE_END
 #define ERR_UNKNOWNCOMMAND(target, cmd)                         ":" + IRC_SERVER_PREFIX + " 421 " + target + " " + cmd + " :Unknown command " + IRC_LINE_END
 #define ERR_NONICKNAMEGIVEN(target)                             ":" + IRC_SERVER_PREFIX + " 431 " + target + " :No nickname given" + IRC_LINE_END
 #define ERR_ERRONEUSNICKNAME(target)                            ":" + IRC_SERVER_PREFIX + " 432 " + target + " :Erroneous nickname " + IRC_LINE_END
