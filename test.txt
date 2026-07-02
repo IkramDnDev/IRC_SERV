@@ -64,3 +64,55 @@ Client* Server::findClientByFd(int fd)
 
 
 ====================================================================
+
+./ircserv 6666 pass
+
+1)limechat vers netcat
+
+1-1)
+nc localhost 6666
+pass pass 
+nick mohcine
+user mohcine 0 : :mohcine
+1-2)
+nc 127.0.0.1 1097 > mon_fichier_recu.txt
+1-3)
+cat mon_fichier_recu.txt
+
+2) netcat vers limechat
+2-1) Préparer le fichier sur ta machine
+    echo "Bravo Mohcine" > coucou.txt
+2-2) Dis à netcat d'ouvrir le port 5555 et d'attendre que LimeChat vienne chercher ce fichier :
+    nc -l 5555 < coucou.txt
+2-3)Envoyer la commande PRIVMSG depuis Netcat (mohcine)
+    PRIVMSG ikram : DCC SEND coucou.txt 2130706433 5555 14
+2-4)Accepter le fichier sur LimeChat
+
+3) netcat vers netcat
+
+3-1)
+nc localhost 6666
+PASS pass
+NICK ikram
+USER ikram 0 * :ikram
+
+3-2)
+nc localhost 6666
+PASS pass
+NICK mohcine
+USER mohcine 0 * :mohcine
+
+3-3)
+echo "Succes de netcat a netcat !" > transfert.txt
+
+3-4)Lance netcat en mode écoute sur le port 7777 pour distribuer ce fichier :
+nc -l 7777 < transfert.txt
+
+3-5)Envoyer l'ordre DCC via l'IRC dans ikram 
+PRIVMSG mohcine :DCC SEND transfert.txt 2130706433 7777 28
+
+3-6)
+nc 127.0.0.1 7777 > resultat.txt
+
+3-7)
+cat resultat.txt
