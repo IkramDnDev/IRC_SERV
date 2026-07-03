@@ -47,7 +47,7 @@ static bool applyMode(Server &server, Client &client, Channel &channel,
                 changed = true;
             } else {
                 if (!channel.getKey().empty()) {
-                    if (param == channel.getKey()) { // ضروري من الباسوورد القديم باش نحيدوه
+                    if (param == channel.getKey()) {
                         channel.removeKey();
                         outParam = param;
                         changed = true;
@@ -81,7 +81,6 @@ static bool applyMode(Server &server, Client &client, Channel &channel,
                 paramConsumed = true;
                 if (!param.empty()) {
                     bool isNumeric = true;
-                    // كنتأكدو بلي البارامتر فيه غير الأرقام
                     for (size_t i = 0; i < param.length(); ++i) {
                         if (!std::isdigit(param[i])) {
                             isNumeric = false;
@@ -159,8 +158,6 @@ void handle_mode_request(Server &server, Client &client, Message &msg)
 
     std::string modeStr = msg.args[1];
 
-    // ✅ تشيك رئيسي: حسب الـ ABNF، الـ modestring خاص ضروري يبدا بـ إشارة (+ أو -)
-    // يلا بدا بحرف نيشان (مثلا: MODE #1337 l 10)، هادا Syntax Error وكنخرجوا نيشان
     if (modeStr.empty() || (modeStr[0] != '+' && modeStr[0] != '-')) {
         return;
     }
@@ -177,7 +174,7 @@ void handle_mode_request(Server &server, Client &client, Message &msg)
     bool currentSignAdding = true;
     size_t paramIndex = 0;
     
-    // الحماية من تكرار الإشارات حسب الـ ABNF
+    // Protecter en repeter (+,-) ABNF
     bool signAllowed = true; 
 
     for (size_t i = 0; i < modeStr.size(); ++i) {
@@ -185,22 +182,20 @@ void handle_mode_request(Server &server, Client &client, Message &msg)
         
         if (c == '+' || c == '-') {
             if (!signAllowed) {
-                // تكرار الإشارة (مثال: ++it أو +-i) كيتعبر Syntax غلط، كنـ ignoriw الكوماند كاملة
                 return;
             }
             adding = (c == '+');
-            signAllowed = false; // من ورا الإشارة، ضروري يجي حرف (ALPHA)، ممنوع إشارة أخرى متابعة
+            signAllowed = false;
             continue;
         }
 
-        // هنا كنعرفو بلي قرينا مَود (حرف)، إذن مسموح يجي وراه إشارة جديدة (مثال: +i-t)
         signAllowed = true; 
 
         bool paramConsumed = false;
         std::string currentParam = "";
         std::string outParam = "";
 
-        // les modes لي ضروري كيخصهم paramètre
+        // les modes need paramètre
         bool needsParam = (c == 'o' || c == 'k' || (c == 'l' && adding));
 
         if (needsParam) {
@@ -217,7 +212,7 @@ void handle_mode_request(Server &server, Client &client, Message &msg)
             ++paramIndex;
         }
 
-        // بناء الرد النهائي لي غانصيفطوه لـ channel
+        // Construct RPL 
         if (changed) {
             if (firstSign || currentSignAdding != adding) {
                 finalModes += (adding ? "+" : "-");
@@ -232,7 +227,7 @@ void handle_mode_request(Server &server, Client &client, Message &msg)
         }
     }
 
-    // يلا شي mode تقبل وتأپليكا، كانديرو ليه Broadcast
+    // RPL
     if (!finalModes.empty()) {
         std::string fullModeMsg = client.ClientHostmask() + " MODE " + channelName
                                 + " " + finalModes + finalParams + IRC_LINE_END;

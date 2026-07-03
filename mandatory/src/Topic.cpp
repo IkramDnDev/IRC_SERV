@@ -5,12 +5,7 @@
 #include "../includes/Message.hpp"
 #include "../includes/IrcReply.hpp"
 
-/*
-**  TOPIC <channel> [:<topic>]
-**
-**  - Sans 2eme parametre -> affiche le topic actuel (ou RPL_NOTOPIC)
-**  - Avec 2eme parametre -> change le topic (si le client a le droit)
-*/
+
 void handle_topic_request(Server &server, Client &client, Message &msg)
 {
     const std::string nick = client.getNickname();
@@ -42,7 +37,7 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
         return;
     }
 
-    // ---- Cas 1 : "TOPIC #channel" -> consulter le topic ----
+    // ---- Cas 1 : Voir Topic ----
     if (msg.args.size() == 1)
     {
         std::string topic = channel.getTopic();
@@ -53,22 +48,19 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
         return;
     }
 
-    // ---- Cas 2 : "TOPIC #channel :nouveau topic" -> changer le topic ----
+    // ---- Cas 2 : Si mode +t actif, seul un operator peut changer le topic ----
 
-    // Si mode +t actif, seul un operator peut changer le topic
     if (channel.isTopicRestricted() && !channel.isOperator(&client))
     {
         client.envoyerMessage(ERR_CHANOPRIVSNEEDED(nick, channelName));
         return;
     }
 
-    // Reconstruire le topic complet (args[1] + args[2] + ... separes par espace)
-    // car parse_message.cpp split sur les espaces et perd le ':'
+    // ---- Change a new Topic
     std::string newTopic = msg.args[1];
     for (size_t i = 2; i < msg.args.size(); ++i)
         newTopic += " " + msg.args[i];
 
-    // Enlever le ':' de tete si present (convention IRC pour trailing param)
     if (!newTopic.empty() && newTopic[0] == ':')
         newTopic.erase(0, 1);
 
@@ -76,6 +68,6 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
 
     // Notifier l'auteur + tous les autres membres du channel
     std::string notif = client.ClientHostmask() + " TOPIC " + channelName + " :" + newTopic + IRC_LINE_END;
-    client.envoyerMessage(notif);                      // message a l'auteur
-    channel.broadcast(notif, client.getSocket());      // message a tous les autres membres (exclut l'auteur)
+    client.envoyerMessage(notif);
+    channel.broadcast(notif, client.getSocket());
 }
