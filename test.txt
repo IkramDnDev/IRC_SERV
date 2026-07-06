@@ -145,3 +145,4 @@ git commit -m "modifier chi file"
 git push origin main
 
 https://github.com/MOH-SSIN/IRC_TEAM/settings/access
+https://github.com/MOH-SSIN/IRC_TEAM/invitations
