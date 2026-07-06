@@ -133,3 +133,13 @@ cat resultat.txt
    //socket ici et bloquent plus 5asni n3rfe 3lach hd chi 5adame normale !!  
 
 3) -
+
+
+==============================
+
+git config --global user.name "smia dyal git dylk"
+git config --global user.email "son_adresse_email@example.com"
+
+git add .
+git commit -m "modifier chi file"
+git push origin main
