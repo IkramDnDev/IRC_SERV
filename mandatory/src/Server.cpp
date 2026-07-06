@@ -72,13 +72,13 @@ void Server::closeSockets()
 		close(_serverSocket);
 }
 
-void Client::envoyerMessage(const std::string &message)
-{
-	if (send(this->_fd, message.c_str(), message.size(), 0) < 0)
-	{
-		std::cerr << "Error sending message" << this->_fd << std::endl;
-	}
-}
+// void Client::envoyerMessage(const std::string &message)
+// {
+// 	if (send(this->_fd, message.c_str(), message.size(), 0) < 0)
+// 	{
+// 		std::cerr << "Error sending message" << this->_fd << std::endl;
+// 	}
+// }
 
 void Server::removeClient(int clientFd)
 {
@@ -182,7 +182,7 @@ void Server::receiveData(size_t index)
     }
 }
 
-//////////
+//////////ici hna knt drt wa7d modification dans fcntl
 
 void Server::acceptNewClient()
 {
@@ -195,12 +195,19 @@ void Server::acceptNewClient()
         std::cerr << "[ERROR] accept() failed" << std::endl;
         return;
     }
-
-    if (fcntl(clientSocket, F_SETFL, O_NONBLOCK) == -1)
+    int flags = fcntl(_serverSocket, F_GETFL, 0);
+    if (flags == -1)
     {
         close(clientSocket);
         std::cerr << "[ERROR] fcntl() failed on client" << std::endl;
-        return;
+        return ;
+    }
+    flags |= O_NONBLOCK;
+    if (fcntl(clientSocket, F_SETFL, flags) == -1)
+    {
+        close(clientSocket);
+        std::cerr << "[ERROR] fcntl() failed on client" << std::endl;
+        return ;
     }
 
     std::string clientIp = inet_ntoa(clientAddr.sin_addr);
@@ -230,7 +237,11 @@ void Server::initServer()
     if (setsockopt(_serverSocket, SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(enable)) == -1)
         throw std::runtime_error("Failed to set socket options");
     
-    if (fcntl(_serverSocket, F_SETFL, O_NONBLOCK) == -1)
+    int flags = fcntl(_serverSocket, F_GETFL, 0);
+    if (flags == -1)
+        throw std::runtime_error("Failed to get socket flags");
+    flags |= O_NONBLOCK;
+    if (fcntl(_serverSocket, F_SETFL, flags) == -1)
         throw std::runtime_error("Failed to set non-blocking mode");
     
     addr.sin_family = AF_INET;
@@ -308,20 +319,62 @@ void Server::prodcastNickUpdated(Client &client, const std::string &oldNickname)
 
 /////
 
-void Server::run()
+// void Server::run()
+// {
+//     this->printBanner();
+
+//     while (Server::signal_flag == false)
+//     {
+//         // (Bloquant, 0% CPU)
+//         int pollCount = poll(&_fds[0], _fds.size(), -1);
+//         if (pollCount < 0 && Server::signal_flag == false)
+//             throw std::runtime_error("poll() failed");
+//         if (pollCount < 0)
+//             continue;
+//         for (size_t i = 0; i < _fds.size(); i++)
+//         {
+//             if (_fds[i].revents & POLLIN)
+//             {
+//                 if (_fds[i].fd == _serverSocket)
+//                     acceptNewClient();
+//                 else
+//                 {
+//                     size_t old_size = _fds.size();
+//                     receiveData(i);
+//                     if (_fds.size() < old_size)
+//                         i--;
+//                 }
+//             }
+//         }
+//     }
+//     std::cout << std::endl << BLACK << "[INFO] Server shutting down..." << RESET << std::endl;
+// }
+
+void Server::run(Server& server)
 {
     this->printBanner();
 
     while (Server::signal_flag == false)
     {
-        // (Bloquant, 0% CPU)
+        // acte / desa POLLOUT 
+        for (size_t i = 1; i < _fds.size(); i++)
+        {
+            Client *client = server.findClientByFd(_fds[i].fd); 
+            _fds[i].events = POLLIN;
+            if (!client->getWriteBuffer().empty())
+                _fds[i].events |= POLLOUT;
+        }
+
+        //(Bloquant, 0% CPU)
         int pollCount = poll(&_fds[0], _fds.size(), -1);
         if (pollCount < 0 && Server::signal_flag == false)
             throw std::runtime_error("poll() failed");
         if (pollCount < 0)
             continue;
+
         for (size_t i = 0; i < _fds.size(); i++)
         {
+            //gestion dyale lecteure
             if (_fds[i].revents & POLLIN)
             {
                 if (_fds[i].fd == _serverSocket)
@@ -331,8 +384,22 @@ void Server::run()
                     size_t old_size = _fds.size();
                     receiveData(i);
                     if (_fds.size() < old_size)
+                    {
                         i--;
+                        continue ; // ila client deco
+                    }
                 }
+            }
+
+            //gestion dyale ecriture
+            if (_fds[i].revents & POLLOUT)
+            {
+                Client *client = server.findClientByFd(_fds[i].fd);
+                ssize_t bytes_sent = send(client->getSocket(), client->getWriteBuffer().c_str(), client->getWriteBuffer().size(), 0);
+                if (bytes_sent > 0)
+                    client->clearWriteBuffer(bytes_sent);
+                else if (bytes_sent < 0 && errno != EWOULDBLOCK && errno != EAGAIN)
+                    std::cerr << "True error sending message to fd " << this->_fds[i].fd << std::endl;
             }
         }
     }

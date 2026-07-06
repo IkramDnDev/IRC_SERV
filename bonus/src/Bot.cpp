@@ -46,7 +46,7 @@ void Bot::connectToServer()
     {
         throw std::runtime_error("Fatal: Domain translation failed.");
     }
-
+    //socket ici et bloquent plus 5asni n3rfe 3lach hd chi 5adame normale !!  
     _socketId = socket(lookupResults->ai_family, lookupResults->ai_socktype, lookupResults->ai_protocol);
     if (_socketId < 0)
     {
@@ -172,7 +172,7 @@ void Bot::handleCommand(std::string fullMsg)
     {
         size_t bangPos  = fullMsg.find('!');
         size_t spacePos = fullMsg.find(' ');
-        // ✅ وقف عند '!' باش تاخد nick فقط
+        
         if (bangPos != std::string::npos && bangPos < spacePos)
             senderNick = fullMsg.substr(1, bangPos - 1);
         else if (spacePos != std::string::npos)

@@ -29,7 +29,7 @@ class Server
         static bool                         signal_flag;
     //5
         void                                initServer();
-        void                                run();
+        void                                run(Server &server);
         void                                acceptNewClient();
         void                                receiveData(size_t clientFd);
         void                                closeConnection(int fd);

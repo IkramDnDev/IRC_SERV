@@ -18,7 +18,7 @@ int main(int argc, char **argv)
     {
         process_signal();
         server.initServer();
-        server.run();
+        server.run(server);
         server.closeSockets();
     }
     catch(const std::exception &e)

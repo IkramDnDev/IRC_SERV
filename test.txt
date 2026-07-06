@@ -116,3 +116,20 @@ nc 127.0.0.1 7777 > resultat.txt
 
 3-7)
 cat resultat.txt
+
+
+=====================================================
+
+1) dans la fonction initServer je dois faire comme ca  normalelment
+
+    int flags = fcntl(_serverSocket, F_GETFL, 0);
+    if (flags == -1)
+        throw std::runtime_error("Failed to get socket flags");
+    flags |= O_NONBLOCK;
+    if (fcntl(_serverSocket, F_SETFL, flags) == -1)
+        throw std::runtime_error("Failed to set non-blocking mode");
+
+2)je pense que dans le bot je dois faire fcntl
+   //socket ici et bloquent plus 5asni n3rfe 3lach hd chi 5adame normale !!  
+
+3) -
