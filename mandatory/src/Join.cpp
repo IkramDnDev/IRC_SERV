@@ -12,7 +12,7 @@ std::string make_prefix(Client& client)
 
 static bool is_valid_channel_name(const std::string& name)
 {
-    if (name.size() < 2 || (name[0] != '#' && (name[0] != '&')))
+    if (name.empty() || (name[0] != '#' && (name[0] != '&')))
         return false;
 
     for (size_t i = 1; i < name.size(); ++i)
@@ -68,7 +68,9 @@ std::vector<std::string> split(const std::string& s)
     {
         if (i == s.size() || s[i] == ',')
         {
-            out .push_back(s.substr(start, i - start));
+            std::string str = s.substr(start, i - start);
+            if (!str.empty())
+                out.push_back(str);
             start = i + 1;
         }
     }
