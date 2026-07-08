@@ -91,6 +91,29 @@ void handle_join_request(Server &server, Client &client, Message &msg)
         client.envoyerMessage(ERR_NEEDMOREPARAMS(client.getNickname(), "JOIN"));
         return;
     }
+
+    Message partMsg;
+    partMsg.command = "PART";
+
+    std::string Listchannel = "";
+
+    if (msg.args[0] == "0")
+    {
+        std::map<std::string, Channel> &channels = server.getChannels();
+        for (std::map<std::string, Channel>::iterator it = channels.begin(); it != channels.end(); it++)
+        {
+            Channel &ch = it->second;
+            if (!ch.isMember(&client))
+                continue;
+            Listchannel += it->first + ',';
+        }
+        if (Listchannel.at(Listchannel.size() - 1) == ',')
+            Listchannel.erase(Listchannel.size() - 1);
+        partMsg.args.push_back(Listchannel);
+        handle_part_request(server, client, partMsg);
+        return;
+    }
+
     std::vector<std::string> channelList = split(msg.args[0]);
     std::vector<std::string> keyList;
     if (msg.args.size() >= 2)
@@ -151,7 +174,12 @@ void handle_join_request(Server &server, Client &client, Message &msg)
         ch.addMember(&client);
 
         if (ch.getMembers().size() == 1)
+        {
             ch.addOperator(&client);
+            ch.setTopicRestricted(1);
+            if (!provideKey.empty() && !ch.hasKey())
+                ch.setKey(provideKey);
+        }
 
         if (ch.isInviteOnly())
             ch.removeInvitedUser(&client);
