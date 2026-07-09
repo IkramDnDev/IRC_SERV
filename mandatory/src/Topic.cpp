@@ -58,11 +58,12 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
 
     // ---- Change a new Topic
     std::string newTopic = msg.args[1];
-    for (size_t i = 2; i < msg.args.size(); ++i)
-        newTopic += " " + msg.args[i];
 
-    if (!newTopic.empty() && newTopic[0] == ':')
+    if (!newTopic.empty() && newTopic[0] == ':'){
+        for (size_t i = 2; i < msg.args.size(); ++i)
+            newTopic += " " + msg.args[i];
         newTopic.erase(0, 1);
+    }
 
     channel.setTopic(newTopic);
 
