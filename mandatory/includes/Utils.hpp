@@ -14,6 +14,7 @@
 #include        <map>
 #include        <arpa/inet.h>
 #include        <sstream>
+#include        <errno.h>
 
 class           Server;
 class           Client;
