@@ -49,6 +49,7 @@
 #define ERR_BADCHANNELKEY(client, channel)                      ":" + IRC_SERVER_PREFIX + " 475 " + client + " " + channel + " :Cannot join channel (bad key)" + IRC_LINE_END
 #define ERR_USERONCHANNEL(client, channel)                      ":" + IRC_SERVER_PREFIX + " 443 " + client + " " + channel + " :is already on channel" + IRC_LINE_END
 #define RPL_INVITING(client, nick, channel)                     ":" + IRC_SERVER_PREFIX + " 341 " + client + " " + nick + " " + channel + IRC_LINE_END
+#define ERR_INVALIDMODEPARAM(nick, channel)                     ":" + IRC_SERVER_PREFIX + " 696 " + nick + " " + channel + " :Not validte value\r\n" + IRC_LINE_END
 //
 
 
