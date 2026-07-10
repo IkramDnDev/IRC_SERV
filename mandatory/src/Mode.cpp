@@ -8,6 +8,23 @@
 #include <climits>  // INT_MAX
 #include <cctype>   // std::isdigit
 
+static bool validKey(const std::string &key)
+{
+    if (key.empty())
+        return false;
+
+    for (size_t i = 0; i < key.size(); i++)
+    {
+        unsigned char c = static_cast<unsigned char>(key[i]);
+
+        if (c == ' ' || c == ',' ||
+            c == '\r' || c == '\n' ||
+            !std::isprint(c))
+            return false;
+    }
+    return true;
+}
+
 static bool applyMode(Server &server, Client &client, Channel &channel,
                        char modeChar, bool adding, const std::string &param,
                        bool &paramConsumed, std::string &outParam)
@@ -40,6 +57,10 @@ static bool applyMode(Server &server, Client &client, Channel &channel,
                 if (!channel.getKey().empty()) {
                     // ERR_KEYSET (467)
                     client.envoyerMessage(":" + IRC_SERVER_PREFIX + " 467 " + nick + " " + channelName + " :Channel key already set\r\n");
+                    return false;
+                }
+                if (!validKey(param)){
+                    client.envoyerMessage(ERR_INVALIDMODEPARAM(nick, channelName));
                     return false;
                 }
                 channel.setKey(param);
