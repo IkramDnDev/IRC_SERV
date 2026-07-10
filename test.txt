@@ -147,3 +147,27 @@ git push origin main
 https://github.com/MOH-SSIN/IRC_TEAM/settings/access
 https://github.com/MOH-SSIN/IRC_TEAM/invitations
 
+====================================================================
+
+TEST DCC
+
+1) mkdir said  **hda howa lighnsuft  echo salam > photo.txt 
+
+     ====> hnaya knft7 irssi 
+     /connect 127.0.0.1 6667 123 said
+
+
+2)mkdir hiba 
+    irssi
+    /connect 127.0.0.1 6667 123 hiba
+
+3) 1) /dcc send hiba photo.txt 
+
+4)db 3nd hiba ila kat khasa accept :
+    /dcc get Alice dcc_test.txt
+
+
+apres n9lb 3la file fin kt7tto irssi (home) /set dcc_download_path
+
+    ls -l ~/photo.txt
+    cat photo.txt  (khas ykon nfs content).
