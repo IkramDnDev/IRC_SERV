@@ -80,37 +80,37 @@ void Server::closeSockets()
 // 	}
 // }
 
-void Server::removeClient(int clientFd)
-{
-    std::map<int, Client> &clients = this->getAllClients();
-    // Client *client = NULL;
-    for(std::map<int, Client>::iterator it = clients.begin();
-        it != clients.end();
-        it++)
-    {
-        if (it->first == clientFd)
-        {
-            // client = &it->second;
-            clients.erase(it);
-            break ;
-        }
-    }
-    // if (!client)
-		// return ;
-    /*
-        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        !!   remove from all channels   !!
-        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    */
-    // std::map<std::string, Channel> &channels = this->getChannels();
+// void Server::removeClient(int clientFd)
+// {
+//     std::map<int, Client> &clients = this->getAllClients();
+//     // Client *client = NULL;
+//     for(std::map<int, Client>::iterator it = clients.begin();
+//         it != clients.end();
+//         it++)
+//     {
+//         if (it->first == clientFd)
+//         {
+//             // client = &it->second;
+//             // clients.erase(it);
+//             break ;
+//         }
+//     }
+//     // if (!client)
+// 		// return ;
+//     /*
+//         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+//         !!   remove from all channels   !!
+//         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+//     */
+//     // std::map<std::string, Channel> &channels = this->getChannels();
 
-    // for (std::map<std::string, Channel>::iterator it = channels.begin();
-    //      it != channels.end();
-    //      ++it)
-    // {
-    //     it->second.removeMember(client);
-    // }
-}
+//     // for (std::map<std::string, Channel>::iterator it = channels.begin();
+//     //      it != channels.end();
+//     //      ++it)
+//     // {
+//     //     it->second.removeMember(client);
+//     // }
+// }
 
 void Server::disconnectClient(size_t index)
 {
@@ -360,6 +360,11 @@ void Server::run(Server& server)
         for (size_t i = 1; i < _fds.size(); i++)
         {
             Client *client = server.findClientByFd(_fds[i].fd); 
+            if (client == NULL)
+            {
+                // close(client->getSocket());
+                continue;
+            }
             _fds[i].events = POLLIN;
             if (!client->getWriteBuffer().empty())
                 _fds[i].events |= POLLOUT;

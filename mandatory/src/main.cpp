@@ -9,8 +9,14 @@ void process_signal()
     signal(SIGQUIT, Server::handle_signal);
 }
 
+void f()
+{
+    system("lsof -c ircserv");
+}
+
 int main(int argc, char **argv)
 {
+    atexit(f);
     if (!parseArguments(argc, argv))
         return (1);
     Server server(std::atoi(argv[1]), std::string(argv[2]));

@@ -1,6 +1,6 @@
 CPP = c++
 # d'inclure directement les headers
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98 
 
 # --- MANDATORY (SERVEUR) ---
 NAME = ircserv

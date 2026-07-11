@@ -79,7 +79,6 @@ void    handle_quit_request(Server &server, Client &client, Message &msg)
     int fd = client.getSocket();
 
     int index = server.findIndexClient(fd);
-    server.removeClient(index);
     server.disconnectClient(index);
 
     std::cout << " ● " << RED "[INFO] Client 👤 disconnected on fd " <<  RESET << fd << std::endl;
