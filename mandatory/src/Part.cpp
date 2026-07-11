@@ -80,7 +80,10 @@ void    handle_part_request(Server &server, Client &client, Message &msg)
         ch.removeMember(&client);
         
         if (ch.getMembers().empty())
+        {
             server.getChannels().erase(channel_name);
+            continue;
+        }
         
         if (ch.isInvited(&client))
             ch.removeInvitedUser(&client);

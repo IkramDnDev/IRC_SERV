@@ -35,6 +35,10 @@ pass pass
 nick hiba
 user hiba 0 * hiba 
 
+pass pass
+nick said
+user said 0 * said 
+
 */
 
 

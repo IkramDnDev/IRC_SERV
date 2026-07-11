@@ -59,7 +59,11 @@ void    handle_quit_request(Server &server, Client &client, Message &msg)
             ch.removeInvitedUser(&client);
         
         if (ch.getMembers().empty())
+        {
             server.getChannels().erase(channel_name);
+            it = next;
+            continue;
+        }
 
         if (wasOperator)
         {

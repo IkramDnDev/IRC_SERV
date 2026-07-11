@@ -100,6 +100,8 @@ void handle_join_request(Server &server, Client &client, Message &msg)
     if (msg.args[0] == "0")
     {
         std::map<std::string, Channel> &channels = server.getChannels();
+        if (channels.empty())
+            return;
         for (std::map<std::string, Channel>::iterator it = channels.begin(); it != channels.end(); it++)
         {
             Channel &ch = it->second;
