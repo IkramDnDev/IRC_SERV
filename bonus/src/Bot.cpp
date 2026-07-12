@@ -39,14 +39,14 @@ void Bot::connectToServer()
     struct addrinfo *lookupResults;
 
     std::memset(&queryConfig, 0, sizeof(queryConfig));
-    queryConfig.ai_family = AF_INET;       // Uniquement IPv4
-    queryConfig.ai_socktype = SOCK_STREAM; // Protocole TCP
+    queryConfig.ai_family = AF_INET;
+    queryConfig.ai_socktype = SOCK_STREAM;
 
     if (getaddrinfo(_serverHost.c_str(), _serverPort.c_str(), &queryConfig, &lookupResults) != 0)
     {
         throw std::runtime_error("Fatal: Domain translation failed.");
     }
-    //socket ici et bloquent plus 5asni n3rfe 3lach hd chi 5adame normale !!  
+
     _socketId = socket(lookupResults->ai_family, lookupResults->ai_socktype, lookupResults->ai_protocol);
     if (_socketId < 0)
     {
@@ -56,7 +56,6 @@ void Bot::connectToServer()
 
     if (connect(_socketId, lookupResults->ai_addr, lookupResults->ai_addrlen) < 0)
     {
-        // Pas besoin de close(_socketId) deja 3ndra ~Bot()
         freeaddrinfo(lookupResults);
         throw std::runtime_error("Fatal: TCP connection handshake failed.");
     }
@@ -82,7 +81,7 @@ void Bot::sendHandshake()
 
 void Bot::verifyAuthStatus(const std::string &srvMsg)
 {
-    if (srvMsg.find("464") != std::string::npos)//aussi deja 3ndra ~Bot()
+    if (srvMsg.find("464") != std::string::npos)
         throw std::runtime_error("Access Denied: Wrong IRC Password.");
     else if (srvMsg.find("001") != std::string::npos)
     {
@@ -109,7 +108,7 @@ void Bot::execLoop()
 
         if (!_isAuthDone)
             verifyAuthStatus(serverStream);
-        if(_isAuthDone)//on pas faire else pour si 001 et PRIVMSG arrivent ensemble, on rate le PRIVMSG
+        if(_isAuthDone)//001 et PRIVMSG
             handleCommand(serverStream);
     }
 }
@@ -166,7 +165,7 @@ void Bot::handleCommand(std::string fullMsg)
     if (fullMsg.find("PRIVMSG") == std::string::npos)
         return ;
 
-    // FIX : prendre entre ':' et le premier espace
+    //':' et ' '
     std::string senderNick = "";
     if (fullMsg[0] == ':')
     {
@@ -211,12 +210,11 @@ void Bot::handleCommand(std::string fullMsg)
         res = "PRIVMSG " + senderNick + " :" + wisdomQuotes[randomizedPick] + "\r\n";
     }
     else
-        return ; // commande inconnue
+        return ;
 
     if (send(_socketId, res.c_str(), res.size(), 0) < 0)
     {
         std::cerr << ">> Error: send() failed for command: " << macroTrigger << std::endl;
-        // close(_socketId);//aussi 3ndna ~Bot()
         throw std::runtime_error("Fatal: Connection lost during send.");
     }
 }

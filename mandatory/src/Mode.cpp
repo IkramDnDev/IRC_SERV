@@ -4,9 +4,9 @@
 #include "../includes/Channel.hpp"
 #include "../includes/Message.hpp"
 #include "../includes/IrcReply.hpp"
-#include <cstdlib>  // std::atol
-#include <climits>  // INT_MAX
-#include <cctype>   // std::isdigit
+#include <cstdlib>
+#include <climits>
+#include <cctype>
 
 static bool validKey(const std::string &key)
 {

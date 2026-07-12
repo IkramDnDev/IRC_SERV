@@ -161,7 +161,7 @@ int handle_authentication(Client &client, Message msg, Server& server)
             UpdateNickname(client, server, msg, server.getAllClients());
             return 1;
         }
-        return 0; // Passe le relais aux autres commandes de parse_message (JOIN, PRIVMSG...)
+        return 0; // Passe aux autres commandes (JOIN, PRIVMSG...)
     }
     if (!client.hasGivenPassword() && msg.command != "PASS")
     {
@@ -178,7 +178,6 @@ int handle_authentication(Client &client, Message msg, Server& server)
         {
             verify_names(client, msg, server.getAllClients());
         }
-        //! je dois faire une test des commande incorect apres tap pass
     }
     if (!client.isAuthenticated() && client.hasGivenPassword() &&
         client.hasGivenNickname() && client.hasGivenUsername())

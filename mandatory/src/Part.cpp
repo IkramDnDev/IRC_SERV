@@ -3,21 +3,6 @@
 #include "../includes/Client.hpp"
 #include "../includes/Message.hpp"
 
-/*
-syntax : PART #channel1,channel2 <reason>
-
-1 -> Authentified and enouph params
-2 -> channel exist . if no pas to the following channel
-3 -> client on channel
-4 -> build part message ex:
-    => if there is a reason ->  :alice!alice@127.0.0.1 PART #general :Bye everyone
-    => No reason  -> :alice!alice@127.0.0.1 PART #general
-5 -> broadcast the message to all cliente
-8 -> remove user from : member list, operator list, invited list
-9 -> remove the channel if there is no member in it
-10 -> give the priveleg of operator to the first member in the list if there no other ioperator
-*/
-
 void    handle_part_request(Server &server, Client &client, Message &msg)
 {
     if (!client.isAuthenticated())

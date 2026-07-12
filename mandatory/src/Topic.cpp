@@ -10,7 +10,6 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
 {
     const std::string nick = client.getNickname();
 
-    // 1. Verifier qu'on a au moins le nom du channel
     if (msg.args.empty())
     {
         client.envoyerMessage(ERR_NEEDMOREPARAMS(nick, "TOPIC"));
@@ -19,7 +18,6 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
 
     std::string channelName = msg.args[0];
 
-    // 2. Verifier que le channel existe
     std::map<std::string, Channel> &channels = server.getChannels();
     std::map<std::string, Channel>::iterator it = channels.find(channelName);
     if (it == channels.end())
@@ -37,7 +35,7 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
         return;
     }
 
-    // ---- Cas 1 : Voir Topic ----
+    // Cas 1 : Voir Topic ----
     if (msg.args.size() == 1)
     {
         std::string topic = channel.getTopic();
@@ -48,7 +46,7 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
         return;
     }
 
-    // ---- Cas 2 : Si mode +t actif, seul un operator peut changer le topic ----
+    // Cas 2 : Si mode +t actif, seul un operator peut changer le topic ----
 
     if (channel.isTopicRestricted() && !channel.isOperator(&client))
     {
@@ -56,7 +54,7 @@ void handle_topic_request(Server &server, Client &client, Message &msg)
         return;
     }
 
-    // ---- Change a new Topic
+    // Change a new Topic
     std::string newTopic = msg.args[1];
 
     if (!newTopic.empty() && newTopic[0] == ':'){

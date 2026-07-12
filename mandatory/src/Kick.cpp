@@ -3,25 +3,6 @@
 #include "../includes/Client.hpp"
 #include "../includes/Message.hpp"
 
-
-/*
-syntax : KICK #channel user :Comment
-
-1 -> Authentified & Enough params
-2 -> Channel exist
-3 -> sender is member
-4 -> sender is operator
-5 -> target user in the channel
-6 -> build kick message  ex: 
-    => if there is an comment -> :alice!alice@127.0.0.1 KICK #general bob :Spamming
-    => No comment -> :alice!alice@127.0.0.1 KICK #general bob :No reason giving
-7 -> broadcast the message to all client
-8 -> Remove user
-
-
-*/
-
-
 void handle_kick_request(Server &server, Client &client, Message &msg)
 {
     if (!client.isAuthenticated())

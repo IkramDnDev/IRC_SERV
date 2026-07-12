@@ -12,7 +12,7 @@ class Client
         std::string         _ip;
         std::string         _host;
         std::string         _buffer;
-        std::string         _writeBuffer; // Le buffer de secours (User Mode)
+        std::string         _writeBuffer;
 
     public :
     //2
@@ -38,7 +38,7 @@ class Client
         std::string         getIp() const;
         std::string         getHost() const;
         std::string         getBuffer() const;
-        std::string         ClientHostmask();//NICK!USERNAME@HOSTNAME.
+        std::string         ClientHostmask(); //NICK!USERNAME@HOSTNAME.
         
         void                appendToBuffer(const std::string& str);
         void                clearBuffer();
@@ -74,7 +74,7 @@ class Client
         void                setIsAuthenticated(bool value);
         bool                isAuthenticated() const;
 
-    //7 hna pour le buffer d'ecriture 
+    //buffer d'ecriture 
         std::string &       getWriteBuffer();
         void                clearWriteBuffer(size_t n);
 };

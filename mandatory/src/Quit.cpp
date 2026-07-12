@@ -3,24 +3,6 @@
 #include "../includes/Client.hpp"
 #include "../includes/Message.hpp"
 
-
-/*
-syntax : QUIT :reason
-
-1 -> Parse reason
-2 -> build QUIT msg
-3 -> Notify other users in same channel that the sender in. ex msg :
-    with reason -> :alice!user@host QUIT :Quit: Bye
-    without reason -> :alice!user@host QUIT :Quit:
-4 -> Remove client from : members, invited list, operators list
-5 -> remove the channel if there is no member in it
-6 -> give the privelige of operator to the first member in the list if there no other ioperator
-7 -> send ERROR to the quitting client ex: ERROR :Closing Link: Quit: Bye
-8 -> remove client from server
-9 -> close socket
-
-*/
-
 void    handle_quit_request(Server &server, Client &client, Message &msg)
 {
     std::string reason = "";

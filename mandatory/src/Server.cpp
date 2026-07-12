@@ -4,7 +4,7 @@
 #include "../includes/Message.hpp"
 #include "../includes/Channel.hpp"
 
-//////////
+//signal
 
 bool Server::signal_flag = false;
 void Server::handle_signal(int signo)
@@ -13,7 +13,7 @@ void Server::handle_signal(int signo)
     Server::signal_flag = true;
 }
 
-//////////
+//
 
 Server::Server() {}
 
@@ -24,6 +24,8 @@ Server::Server(int port, std::string password)
     this->_port = port;
     this->_password = password;
 }
+
+//
 
 int Server::getPort() const { return _port; }
 
@@ -36,6 +38,8 @@ std::map<std::string, Channel>& Server::getChannels()  { return this->_channels;
 std::map<int , Client> & Server::getAllClients() { return (_clients); }
 
 std::vector<struct pollfd>&  Server::getFds() { return _fds; }
+
+//
 
 int Server::findIndexClient(int fd)
 {
@@ -56,7 +60,7 @@ Client* Server::findClientByFd(int fd)
     return &(it->second);
 }
 
-//////////
+//
 
 void Server::closeSockets()
 {
@@ -72,46 +76,6 @@ void Server::closeSockets()
 		close(_serverSocket);
 }
 
-// void Client::envoyerMessage(const std::string &message)
-// {
-// 	if (send(this->_fd, message.c_str(), message.size(), 0) < 0)
-// 	{
-// 		std::cerr << "Error sending message" << this->_fd << std::endl;
-// 	}
-// }
-
-// void Server::removeClient(int clientFd)
-// {
-//     std::map<int, Client> &clients = this->getAllClients();
-//     // Client *client = NULL;
-//     for(std::map<int, Client>::iterator it = clients.begin();
-//         it != clients.end();
-//         it++)
-//     {
-//         if (it->first == clientFd)
-//         {
-//             // client = &it->second;
-//             // clients.erase(it);
-//             break ;
-//         }
-//     }
-//     // if (!client)
-// 		// return ;
-//     /*
-//         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//         !!   remove from all channels   !!
-//         !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//     */
-//     // std::map<std::string, Channel> &channels = this->getChannels();
-
-//     // for (std::map<std::string, Channel>::iterator it = channels.begin();
-//     //      it != channels.end();
-//     //      ++it)
-//     // {
-//     //     it->second.removeMember(client);
-//     // }
-// }
-
 void Server::disconnectClient(size_t index)
 {
     int client_fd = _fds[index].fd;
@@ -123,8 +87,7 @@ void Server::disconnectClient(size_t index)
     _clients.erase(client_fd);
 }
 
-//////////
-
+//
 
 void Server::receiveData(size_t index)
 {
@@ -139,9 +102,6 @@ void Server::receiveData(size_t index)
     }
     if (bytesRead == 0)
     {
-        // std::cout << " ● " << RED "[INFO] Client 👤 disconnected on fd " <<  RESET << clientFd << std::endl;
-        // this->removeClient(clientFd);
-        // this->disconnectClient(index);
         Message msg;
         msg.command = "QUIT";
         msg.args.push_back("Connection closed");
@@ -182,7 +142,7 @@ void Server::receiveData(size_t index)
     }
 }
 
-//////////ici hna knt drt wa7d modification dans fcntl
+//
 
 void Server::acceptNewClient()
 {
@@ -223,7 +183,7 @@ void Server::acceptNewClient()
     std::cout << " ● " << YELLOW "[INFO] New Client 👤 connected from IP: "<< clientIp << " on fd " << clientSocket << RESET << std::endl;
 }
 
-//////////
+//
 
 void Server::initServer()
 {
@@ -245,8 +205,8 @@ void Server::initServer()
         throw std::runtime_error("Failed to set non-blocking mode");
     
     addr.sin_family = AF_INET;
-    addr.sin_addr.s_addr = INADDR_ANY; // Ecoute sur toutes les interfaces
-    addr.sin_port = htons(_port);      // Conversion en format reseau (Big Endian)
+    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_port = htons(_port);
     if (bind(_serverSocket, (struct sockaddr *)&addr, sizeof(addr)) == -1)
         throw std::runtime_error("Failed to bind socket");
     
@@ -317,39 +277,6 @@ void Server::prodcastNickUpdated(Client &client, const std::string &oldNickname)
     }
 }
 
-/////
-
-// void Server::run()
-// {
-//     this->printBanner();
-
-//     while (Server::signal_flag == false)
-//     {
-//         // (Bloquant, 0% CPU)
-//         int pollCount = poll(&_fds[0], _fds.size(), -1);
-//         if (pollCount < 0 && Server::signal_flag == false)
-//             throw std::runtime_error("poll() failed");
-//         if (pollCount < 0)
-//             continue;
-//         for (size_t i = 0; i < _fds.size(); i++)
-//         {
-//             if (_fds[i].revents & POLLIN)
-//             {
-//                 if (_fds[i].fd == _serverSocket)
-//                     acceptNewClient();
-//                 else
-//                 {
-//                     size_t old_size = _fds.size();
-//                     receiveData(i);
-//                     if (_fds.size() < old_size)
-//                         i--;
-//                 }
-//             }
-//         }
-//     }
-//     std::cout << std::endl << BLACK << "[INFO] Server shutting down..." << RESET << std::endl;
-// }
-
 void Server::run(Server& server)
 {
     this->printBanner();
@@ -362,7 +289,6 @@ void Server::run(Server& server)
             Client *client = server.findClientByFd(_fds[i].fd); 
             if (client == NULL)
             {
-                // close(client->getSocket());
                 continue;
             }
             _fds[i].events = POLLIN;
@@ -379,7 +305,7 @@ void Server::run(Server& server)
 
         for (size_t i = 0; i < _fds.size(); i++)
         {
-            //gestion dyale lecteure
+            //gestion RECV
             if (_fds[i].revents & POLLIN)
             {
                 if (_fds[i].fd == _serverSocket)
@@ -391,12 +317,12 @@ void Server::run(Server& server)
                     if (_fds.size() < old_size)
                     {
                         i--;
-                        continue ; // ila client deco
+                        continue ; // déco 
                     }
                 }
             }
 
-            //gestion dyale ecriture
+            //gestion SEND
             if (_fds[i].revents & POLLOUT)
             {
                 Client *client = server.findClientByFd(_fds[i].fd);

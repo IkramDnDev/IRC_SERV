@@ -1,5 +1,5 @@
 CPP = c++
-# d'inclure directement les headers
+
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98 
 
 # --- MANDATORY (SERVEUR) ---
@@ -56,12 +56,11 @@ $(NAME): $(OBJS)
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
 	@printf "$(GREEN) - Executable ircserv ready.\n$(RESET)"
 
-# Regle generique pour le dossier mandatory
 ./mandatory/src/%.o: ./mandatory/src/%.cpp $(HEADERS)
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
 # --- LA REGLE BONUS ---
-# bonus: $(NAME) $(NAME_BOT)
+
 bonus:  $(NAME_BOT)
 
 $(NAME_BOT): $(OBJS_BOT)
@@ -69,7 +68,6 @@ $(NAME_BOT): $(OBJS_BOT)
 	@$(CPP) $(CPPFLAGS) $(OBJS_BOT) -o $(NAME_BOT)
 	@printf "$(GREEN) - Executable ircbot ready.\n$(RESET)"
 
-# Regle generique mise a jour pour le dossier bonus/src/
 ./bonus/src/%.o: ./bonus/src/%.cpp $(HEADERS_BOT)
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
@@ -85,5 +83,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re bonus
-
-#kin mochkil f compilation f bonus ok

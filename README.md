@@ -120,25 +120,6 @@ The server follows an **event-driven, single-threaded** architecture:
 
 ---
 
-## 🖥️ Server Preview
-
-Here is a preview of the graphical interface of the `ft_irc` server when launched:
-
-### IRC Server — Startup Screen
-> The server displays a custom ASCII banner with the current port, masked password, and running status.
-
-<!-- ![ft_irc Server](images/1.png) -->
-![ft_irc Server](images/1.png)
-
-### IRC Bot — Startup Screen
-> The bot connects automatically to the server and displays its target host, port, and connection status.
-
-![ft_irc Bot](images/2.png)
-
-> 📁 Screenshots are located in the `assets/` folder at the root of the repository.
-
----
-
 ## 🚀 Instructions
 
 ### Requirements
@@ -330,14 +311,21 @@ A **file transfer** feature was implemented between IRC clients using the **DCC 
 
 **Usage example:**
 ```
-# Send a file to Bob
-PRIVMSG Bob :DCC SEND myfile.txt 2130706433 5001 1024
+1) mkdir mohcine && echo "text" > mohcine.txt 
+
+     ====> open irssi 
+     /connect 127.0.0.1 6667 pass mohcine
+
+2)   ====> open irssi 
+    /connect 127.0.0.1 6667 pass said
+
+3)  /dcc send said mohcine.txt
+
+4)  /dcc get mohcine mohcine.txt
+
+5)   ls -l ~/mohcine.txt
+    cat mohcine.txt
 ```
-
-- `2130706433` — sender IP in decimal format (`127.0.0.1`)
-- `5001` — port the sender is listening on
-- `1024` — file size in bytes
-
 ---
 
 ## ⚙️ Technical Choices
@@ -363,12 +351,7 @@ We implemented a custom parser that handles this format, including edge cases li
 ## 📚 Resources
 
 ### IRC Protocol & RFCs
-- [RFC 1459 — Internet Relay Chat Protocol](https://datatracker.ietf.org/doc/html/rfc1459) — The original and foundational IRC specification
-- [RFC 2812 — IRC: Client Protocol](https://datatracker.ietf.org/doc/html/rfc2812) — Updated and more precise client protocol specification
-- [RFC 2813 — IRC: Server Protocol](https://datatracker.ietf.org/doc/html/rfc2813) — Server-to-server protocol details
-- [Modern IRC Documentation](https://modern.ircdocs.horse/) — A modern, well-structured and readable reference for IRC commands, modes, and numeric replies
-- [IRC Numerics Reference](https://www.alien.net.au/irc/irc2numerics.html) — Complete list of IRC server numeric replies
-- [DCC Protocol Reference](https://www.irchelp.org/protocol/dccspec.html) — Specification for Direct Client-to-Client file transfer
+- [RFC 2119 — Internet Relay Chat Protocol](https://modern.ircdocs.horse/) — The original and foundational IRC specification.
 
 ### Network Programming
 - [Beej's Guide to Network Programming](https://beej.us/guide/bgnet/) — The essential reference for socket programming in C/C++

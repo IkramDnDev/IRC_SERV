@@ -48,20 +48,11 @@ bool Client::isAuthenticated() const { return _isAuthenticated; }
 
 std::string& Client::getWriteBuffer() { return this->_writeBuffer; }
 
-// Pour effacer n octets que le Kernel a acceptes ok hdchi li kyn !!
 void Client::clearWriteBuffer(size_t n)
 {
     if (n <= this->_writeBuffer.size())
         this->_writeBuffer.erase(0, n);
 }
-
-// void Client::envoyerMessage(const std::string &message)
-// {
-// 	if (send(this->_fd, message.c_str(), message.size(), 0) < 0)
-// 	{
-// 		std::cerr << "Error sending message" << this->_fd << std::endl;
-// 	}
-// }
 
 void Client::envoyerMessage(const std::string &message)
 {

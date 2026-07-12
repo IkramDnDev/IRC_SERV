@@ -47,6 +47,7 @@ void            handle_whois_request(Server &server, Client &client, Message &ms
 void            handle_part_request(Server &server, Client &client, Message &msg);
 void            handle_quit_request(Server &server, Client &client, Message &msg);
 
+//3
 std::string                 make_prefix(Client& client);
 std::vector<std::string>    split(const std::string& s);
 
