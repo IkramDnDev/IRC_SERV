@@ -79,7 +79,6 @@ std::vector<std::string> split(const std::string& s)
 
 void handle_join_request(Server &server, Client &client, Message &msg)
 {
-    (void)server;
     if (!client.isAuthenticated())
     {
         client.envoyerMessage(ERR_NOTREGISTERED("*", "You have not registered - PASS/NICK/USER required first"));
