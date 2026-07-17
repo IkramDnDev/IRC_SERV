@@ -112,6 +112,26 @@ The server follows an **event-driven, single-threaded** architecture:
 │      └──────────┘    └──────────┘  └──────┘ │
 └─────────────────────────────────────────────┘
 ```
+---
+
+## 🖥️ Server Preview
+
+Here is a preview of the graphical interface of the `ft_irc` server when launched:
+
+### IRC Server — Startup Screen
+> The server displays a custom ASCII banner with the current port, masked password, and running status.
+
+<!-- ![ft_irc Server](images/1.png) -->
+![ft_irc Server](images/1.png)
+
+### IRC Bot — Startup Screen
+> The bot connects automatically to the server and displays its target host, port, and connection status.
+
+![ft_irc Bot](images/2.png)
+
+> 📁 Screenshots are located in the `assets/` folder at the root of the repository.
+
+---
 
 - **Server Socket** — Listens for new TCP connections on the given port
 - **poll()** — Monitors all file descriptors (server + all clients) for read/write events without blocking
